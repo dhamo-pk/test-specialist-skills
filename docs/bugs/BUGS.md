@@ -18,4 +18,5 @@ One row per ask, in the user's words. A row closes only with proof.
 | 12 | 2026-12-18 | "apppend to prev commit" | done | amended into the first commit, force-with-lease pushed to feat/initial-skills |
 | 13 | 2026-12-18 | "pr and merge it" | done | PR #1 squash-merged to main as 7fbf983 |
 | 14 | 2026-12-18 | "i made it public" (info) | noted | |
-| 15 | 2026-12-18 | "possible to add a github actions to auto update the skills on it sonw?" | partial | user chose weekly Claude PRs + Mac sync. Mac sync installed and ran (exit 0). Workflow linted and step logic tested; needs ANTHROPIC_API_KEY secret and merge before first real run |
+| 15 | 2026-12-18 | "possible to add a github actions to auto update the skills on it sonw?" | partial | user chose weekly Claude PRs + Mac sync. Mac sync installed and ran (exit 0). Workflow linted and step logic tested; needs OPENROUTER_API_KEY secret and merge before first real run |
+| 16 | 2026-12-18 | "lets use any free fom open router" | partial | workflow uses free OpenRouter models via scripts/improve_skills.py, 32 tests pass; first live run needs OPENROUTER_API_KEY secret |

@@ -1,7 +1,7 @@
 name: Improve skills
 
-# Weekly: Claude reviews a few skills with skill-authoring-review and opens a PR
-# with its edits. Nothing merges on its own: every change waits for a human review.
+# Weekly: a free OpenRouter model reviews a few skills with skill-authoring-review and
+# opens a PR with edits that pass the validator. Nothing merges on its own: every change waits for a human review.
 on:
   schedule:
     - cron: "0 6 * * 1" # Mondays 06:00 UTC
@@ -30,9 +30,6 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-      id-token: write
-    env:
-      MODEL: claude-sonnet-5-5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -58,25 +55,12 @@ jobs:
           echo "list=$(echo "$picked" | paste -sd, -)" >> "$GITHUB_OUTPUT"
           echo "Picked: $picked"
 
-      - name: Claude reviews and edits
-        uses: anthropics/claude-code-action@5c2a88417d68aa8811c20106933939737430155d # v1
-        with:
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-          claude_args: >-
-            --model ${{ env.MODEL }}
-            --max-turns 40
-            --allowedTools "Read,Glob,Grep,Edit,Write,Bash(python3 scripts/validate_skills.py)"
-          prompt: |
-            You maintain the Agent Skills in this repository.
-            Skills to improve this run: ${{ steps.pick.outputs.list }}
-
-            1. Read docs/skill-style-guide.md and skills/skill-authoring-review/SKILL.md (and its references).
-            2. For each listed skill, apply the skill-authoring-review procedure to skills/<name>/SKILL.md and its references/ files.
-            3. Edit only files inside skills/<name>/ for the listed skills. Never touch other skills, .github/, scripts/, tests/ or docs/.
-            4. Keep each skill's folder name and frontmatter name. Keep it original writing: do not copy text from anywhere.
-            5. Make a change only when it is a clear improvement (wrong or outdated facts, vague steps, missing decision rules, broken examples, bloat). If a skill is already good, leave it unchanged.
-            6. Run `python3 scripts/validate_skills.py` and fix every problem it reports in the listed skills.
-            7. Finish by writing a short summary to improve-summary.md in the repository root: per skill, one line per change and why. Write "No changes" for skills you left alone.
+      - name: Free OpenRouter model reviews and edits
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_MODELS: ${{ vars.OPENROUTER_MODELS }}
+          PICKED: ${{ steps.pick.outputs.list }}
+        run: python3 scripts/improve_skills.py --skills "$PICKED"
 
       - name: Guard, validate and open PR
         env:
