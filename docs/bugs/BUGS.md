@@ -1,0 +1,18 @@
+# Ask and bug log
+
+One row per ask, in the user's words. A row closes only with proof.
+
+| # | Date | Ask (user's words) | Status | Proof |
+|---|------|--------------------|--------|-------|
+| 1 | 2026-12-17 | "create a git repo" | done locally | repo on branch `feat/initial-skills`, not yet committed |
+| 2 | 2026-12-17 | "translate to en" | done (as original English) | 39 skills, validator: 0 non-English lines |
+| 3 | 2026-12-17 | "find the faults there and fix it" | done | faults turned into rules in docs/skill-style-guide.md, enforced by scripts/validate_skills.py (0 problems) |
+| 4 | 2026-12-17 | "create new version of skills" | done locally | 39 skills in skills/, not yet committed |
+| 5 | 2026-12-17 | "no reference to this repo pls" | done | validator blocklist passes; 0 shared 8-word phrases with the source |
+| 6 | 2026-12-17 | "original skills, curated set" (chosen option) | done locally | see rows 4 and 5 |
+| 7 | 2026-12-18 | "add mit" | done locally | LICENSE (MIT), README License section |
+| 8 | 2026-12-18 | "skill engineering - add" | done locally | 3 skills, validator 42/0 problems, 0 shared phrases with source |
+| 9 | 2026-12-18 | "can you install the skill so i can use it" | done | 42 symlinks in ~/.claude/skills; 39 already listed as available in this session |
+| 10 | 2026-12-18 | "link for gh pls" | done | https://github.com/dhamo-pk/test-specialist-skills (private), branch feat/initial-skills, commit cbd9bbe |
+| 11 | 2026-12-18 | "if the names are wong for ex skill names, name it to appropriate" | done locally | renamed regression-selection to regression-test-selection, requirement-to-test to requirements-to-tests; validator 42/0; links repointed |
+| 12 | 2026-12-18 | "apppend to prev commit" | done | amended into the first commit, force-with-lease pushed to feat/initial-skills |
