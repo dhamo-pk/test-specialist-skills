@@ -27,6 +27,12 @@ cp -R skills/api-testing /path/to/project/.claude/skills/
 | Skill engineering | `skill-authoring-review`, `skill-evaluation`, `skill-security-review` |
 | Reporting and workflows | `exploratory-testing`, `bug-reporting`, `root-cause-analysis`, `test-reporting`, `release-readiness` (workflow), `pr-quality-review` (workflow) |
 
+## Keep skills up to date
+
+**On your Mac:** `scripts/mac-sync/install.sh` clones this repo to `~/.claude/skill-sources/`, links every skill into `~/.claude/skills/` and schedules a daily `git pull` (09:00 and at login) with launchd. New skills are linked automatically; renamed or removed ones are reported in `~/Library/Logs/test-specialist-skills-sync.log`, never deleted. To stop it: `launchctl bootout gui/$(id -u)/local.test-specialist-skills.sync`.
+
+**On GitHub:** `.github/workflows/improve-skills.yml` runs every Monday. A free OpenRouter model reviews 3 skills in rotation with `skill-authoring-review` (`scripts/improve_skills.py`); only edits that pass the validator are kept, and the workflow opens a pull request. Nothing merges without a human review. Run it by hand from the Actions tab, optionally naming the skills. Needs an `OPENROUTER_API_KEY` repository secret; free models cost nothing. To change models, set a repository variable `OPENROUTER_MODELS` (comma-separated, first available wins).
+
 ## Check the skills
 
 ```bash

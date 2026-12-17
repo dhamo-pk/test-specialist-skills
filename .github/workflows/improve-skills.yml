@@ -1,0 +1,93 @@
+name: Improve skills
+
+# Weekly: a free OpenRouter model reviews a few skills with skill-authoring-review and
+# opens a PR with edits that pass the validator. Nothing merges on its own: every change waits for a human review.
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC
+  workflow_dispatch:
+    inputs:
+      skills:
+        description: "Comma-separated skill names (empty = next ones in the weekly rotation)"
+        required: false
+        default: ""
+      count:
+        description: "How many skills when using the rotation"
+        required: false
+        default: "3"
+
+concurrency:
+  group: improve-skills
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  improve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Pick skills
+        id: pick
+        env:
+          INPUT_SKILLS: ${{ inputs.skills }}
+          INPUT_COUNT: ${{ inputs.count }}
+        run: |
+          set -euo pipefail
+          if [ -n "${INPUT_SKILLS:-}" ]; then
+            picked=$(echo "$INPUT_SKILLS" | tr ',' '\n' | xargs -n1)
+          else
+            count=${INPUT_COUNT:-3}
+            mapfile -t all < <(find skills -mindepth 1 -maxdepth 1 -type d -exec basename {} \; | sort)
+            week=$((10#$(date -u +%V)))
+            start=$(( (week * count) % ${#all[@]} ))
+            picked=$(for i in $(seq 0 $((count - 1))); do echo "${all[$(( (start + i) % ${#all[@]} ))]}"; done)
+          fi
+          for s in $picked; do
+            [[ "$s" =~ ^[a-z0-9-]+$ && -f "skills/$s/SKILL.md" ]] || { echo "Unknown skill: $s"; exit 1; }
+          done
+          echo "list=$(echo "$picked" | paste -sd, -)" >> "$GITHUB_OUTPUT"
+          echo "Picked: $picked"
+
+      - name: Free OpenRouter model reviews and edits
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_MODELS: ${{ vars.OPENROUTER_MODELS }}
+          PICKED: ${{ steps.pick.outputs.list }}
+        run: python3 scripts/improve_skills.py --skills "$PICKED"
+
+      - name: Guard, validate and open PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PICKED: ${{ steps.pick.outputs.list }}
+        run: |
+          set -euo pipefail
+          summary=$(cat improve-summary.md 2>/dev/null || echo "No summary written.")
+          rm -f improve-summary.md
+          if [ -z "$(git status --porcelain)" ]; then echo "No changes."; exit 0; fi
+
+          allowed=$(echo "$PICKED" | tr ',' '\n' | sed 's#^#skills/#; s#$#/#')
+          git status --porcelain -uall | cut -c4- | while read -r f; do
+            echo "$allowed" | grep -q -F -x "$(echo "$f" | cut -d/ -f1-2)/" || { echo "Changed file outside the picked skills: $f"; exit 1; }
+          done
+
+          python3 scripts/validate_skills.py
+          python3 -m unittest discover -s tests
+
+          branch="auto/improve-skills-$(date -u +%Y-%m-%d)-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add skills
+          git commit -m "docs(skills): improve ${PICKED//,/, }" -m "Automated review with skill-authoring-review."
+          git push origin "$branch"
+
+          gh pr create --base main --head "$branch" \
+            --title "docs(skills): improve ${PICKED//,/, }" \
+            --body "$(printf -- '- Automated weekly review of: %s\n- Validator and its tests pass.\n- Merging triggers nothing.\n\n%s\n' "$PICKED" "$summary")"
