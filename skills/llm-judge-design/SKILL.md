@@ -44,9 +44,11 @@ Prompt (verbatim) + output schema
 Model / settings / prompt hash:
 ### Calibration
 | n | labelers | human-human kappa | judge-human agreement | judge-human kappa |
+|---|---|---|---|---|
 Confusion matrix: rows human pass/fail, columns judge pass/fail
 ### Bias checks
 | check | method | result | action |
+|---|---|---|---|
 ### Decision
 gate / monitor-only / not usable, with reason
 ```

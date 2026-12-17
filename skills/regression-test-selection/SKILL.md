@@ -45,10 +45,12 @@ Not for: deciding priorities across a whole product (use `risk-based-testing`), 
 Files changed: N | Modules: list | Class: local / shared / wide
 ## Selection
 | Test group | Why selected (rule) | Count | Est. minutes |
+|---|---|---|---|
 (smoke, module, dependents, coverage-impacted, risk-tagged)
 ## Full suite required? yes/no - rule triggered
 ## Not run
 | Group | Reason | Residual risk |
+|---|---|---|
 ## Commands
 ```
 

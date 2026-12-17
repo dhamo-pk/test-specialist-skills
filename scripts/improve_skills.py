@@ -34,7 +34,9 @@ Follow the style guide and the review procedure you are given. Rules:
   List only files you changed, each with its complete new content. Return {"files": [], "summary": ["No changes"]} if none."""
 
 
-def parse_reply(text: str) -> dict:
+def parse_reply(text) -> dict:
+    if not text:
+        raise ValueError("empty reply")
     start, end = text.find("{"), text.rfind("}")
     if start == -1 or end <= start:
         raise ValueError("no JSON object in reply")
@@ -42,6 +44,17 @@ def parse_reply(text: str) -> dict:
     if not isinstance(data.get("files", []), list):
         raise ValueError("'files' is not a list")
     return {"files": data.get("files", []), "summary": [str(s) for s in data.get("summary", [])]}
+
+
+def normalize_path(name: str, rel):
+    """Accept paths given from the repo root or with ./ by making them relative to the skill."""
+    if not isinstance(rel, str):
+        return rel
+    rel = rel.strip()
+    while rel.startswith("./"):
+        rel = rel[2:]
+    prefix = f"skills/{name}/"
+    return rel[len(prefix):] if rel.startswith(prefix) else rel
 
 
 def safe_path(skill_dir: Path, rel: str) -> bool:
@@ -69,7 +82,7 @@ def build_messages(repo: Path, name: str) -> list:
 def apply_files(skill_dir: Path, files: list, notes: list) -> int:
     written = 0
     for f in files:
-        rel, content = (f or {}).get("path"), (f or {}).get("content")
+        rel, content = normalize_path(skill_dir.name, (f or {}).get("path")), (f or {}).get("content")
         if not safe_path(skill_dir, rel) or not isinstance(content, str) or not content.strip():
             notes.append(f"ignored unsafe or empty file entry: {rel!r}")
             continue
@@ -98,7 +111,8 @@ def improve_skill(repo: Path, name: str, model) -> list:
         raw = model(messages)
         result = parse_reply(raw)
         if not apply_files(skill_dir, result["files"], notes):
-            return notes + (result["summary"] or ["No changes"])
+            # Never repeat the model's claims when none of its edits were written.
+            return notes + ["No changes applied"] if notes else ["No changes"]
         errors = validate_skill(skill_dir)
         if errors:
             messages += [
@@ -120,9 +134,9 @@ def improve_skill(repo: Path, name: str, model) -> list:
 
 
 def openrouter_model(api_key: str, models: list, sleep=time.sleep, attempts: int = 4):
-    def call(messages):
+    def request(order, messages):
         body = json.dumps({
-            "models": models,
+            "models": order,
             "messages": messages,
             "temperature": 0.2,
             "response_format": {"type": "json_object"},
@@ -136,11 +150,21 @@ def openrouter_model(api_key: str, models: list, sleep=time.sleep, attempts: int
             try:
                 with urllib.request.urlopen(req, timeout=300) as resp:
                     data = json.load(resp)
-                return data["choices"][0]["message"]["content"]
+                return data.get("model", "?"), data["choices"][0]["message"].get("content")
             except urllib.error.HTTPError as err:
                 if err.code not in (429, 500, 502, 503, 504) or attempt == attempts - 1:
                     raise
                 sleep(30 * (attempt + 1))
+
+    def call(messages):
+        # An empty reply does not trigger OpenRouter's own fallback, so rotate the list and ask again.
+        for i in range(len(models)):
+            used, content = request(models[i:] + models[:i], messages)
+            if content and content.strip():
+                print(f"  model used: {used}", file=sys.stderr)
+                return content
+            print(f"  empty reply from {used}, trying next model", file=sys.stderr)
+        raise RuntimeError("every model returned an empty reply")
     return call
 
 

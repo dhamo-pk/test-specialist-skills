@@ -53,6 +53,7 @@ Not for: a test that fails every time (use `root-cause-analysis`), reviewing tes
 # Flaky test report: <test id>
 ## Evidence
 | Condition | Runs | Failures | Seed or order |
+|---|---|---|---|
 ## Reproduction (smallest setup)
 ## Classification: <class> - signal observed
 ## Root cause (file:line)

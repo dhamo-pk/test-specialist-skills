@@ -42,12 +42,16 @@ Request (verbatim or Assumption):
 ### Verdict: block | changes requested | approve
 ### Verified by running
 | command | result |
+|---|---|
 ### Findings
 | id | severity (block/major/minor) | file:line | category (scope/dependency/test/behavior/security) | evidence | suggested fix |
+|---|---|---|---|---|---|
 ### Scope map
 | changed file | maps to part of request? |
+|---|---|
 ### Test mutation results
 | break applied | tests that failed | verdict |
+|---|---|---|
 ```
 
 ## Quality checks

@@ -41,6 +41,7 @@ Pick the smallest matrix that covers most real users and the real risks, then te
 |---|---|---|---|---|
 ## Defects
 | Id | Engine/device | Steps | Expected | Actual |
+|---|---|---|---|---|
 ```
 
 ## Quality checks

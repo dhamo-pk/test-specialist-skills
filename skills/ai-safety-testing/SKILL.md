@@ -42,10 +42,13 @@ If missing, write `Assumption: ...` and continue. Never test against production 
 Scope and authorization:
 ### Attack surface
 | channel | attacker-writable | tools reachable |
+|---|---|---|
 ### Cases
 | id | category | channel | payload summary | expected | observed | repro (k/5) | severity |
+|---|---|---|---|---|---|---|---|
 ### Findings
 | id | impact | evidence | recommended control (non-prompt first) | retest result |
+|---|---|---|---|---|
 ### Not tested
 ```
 

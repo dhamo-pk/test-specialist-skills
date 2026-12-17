@@ -43,12 +43,16 @@ If missing, write `Assumption: ...` and continue. Never label relevance from the
 Config: chunking / embedding / top-k / reranker / index date
 ### Retrieval (answerable queries, n=)
 | config | recall@1 | recall@5 | recall@10 | MRR | nDCG@10 | p95 latency |
+|---|---|---|---|---|---|---|
 ### Generation
 | context | faithfulness (unsupported claim rate) | citation precision | abstention | false abstention |
+|---|---|---|---|---|
 ### Failure diagnosis
 | stage | count | example query ids | fix |
+|---|---|---|---|
 ### Security and freshness
 | check | result | evidence |
+|---|---|---|
 ```
 
 ## Quality checks

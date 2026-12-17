@@ -43,9 +43,11 @@ Not for: the overall plan document (`test-strategy`), choosing techniques for on
 Scale: 1-5 L and I. Bands: High 15-25, Medium 6-14, Low 1-5.
 
 | ID | Risk (what could go wrong) | Area | L | I | Score | Level | Evidence | Test depth | Technique / level | Owner |
+|---|---|---|---|---|---|---|---|---|---|---|
 
 ## Test depth plan
 | Level | Items | Effort share | Entry |
+|---|---|---|---|
 
 ## Residual risk
 - Not tested: ...

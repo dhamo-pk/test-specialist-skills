@@ -19,6 +19,7 @@ CJK_RE = re.compile(r"[\u3000-\u303f\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac0
 DASH_RE = re.compile(r"[\u2013\u2014]")
 PLACEHOLDER_RE = re.compile(r"\bTODO\b|\bTBD\b|lorem ipsum|Need help with", re.IGNORECASE)
 LINK_RE = re.compile(r"\]\(([^)\s]+)\)")
+TABLE_SEP_RE = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$")
 TOKEN_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
@@ -60,6 +61,12 @@ def check_text(label: str, text: str, base: Path) -> list:
             errs.append(f"{label}:{n}: placeholder text")
         if any(_h(t) in BLOCKED_HASHES for t in TOKEN_RE.findall(line.lower())):
             errs.append(f"{label}:{n}: blocked term")
+    lines = text.splitlines()
+    for n, line in enumerate(lines):
+        is_row = line.lstrip().startswith("|")
+        starts_table = is_row and not (n > 0 and lines[n - 1].lstrip().startswith("|"))
+        if starts_table and not (n + 1 < len(lines) and TABLE_SEP_RE.match(lines[n + 1])):
+            errs.append(f"{label}:{n + 1}: table header without a |---| separator row")
     for target in LINK_RE.findall(text):
         if re.match(r"^(https?:|mailto:|#)", target):
             continue

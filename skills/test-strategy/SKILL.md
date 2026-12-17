@@ -47,21 +47,26 @@ In: ...  | Out (reason, accepted by): ...
 
 ## 2. Levels
 | Level | Goal | Owner | Runs on | Target |
+|---|---|---|---|---|
 
 ## 3. Environments and data
 | Env | Purpose | Data | Mocked/real | Gaps |
+|---|---|---|---|---|
 
 ## 4. Tools
 | Need | Tool | Status (existing/new) |
+|---|---|---|
 
 ## 5. Entry / exit criteria
 Entry: ...   Exit: ...
 
 ## 6. Risks
 | Risk | Mitigation | Test response |
+|---|---|---|
 
 ## 7. Schedule
 | Milestone | Date/Sprint | Dependency |
+|---|---|---|
 
 ## 8. Assumptions and open questions
 ```

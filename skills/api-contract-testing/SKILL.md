@@ -40,8 +40,10 @@ Prove that provider, spec and consumers stay compatible, and block breaking chan
 |---|---|---|---|---|
 ### Provider vs spec failures
 | Operation | Check failed | Triage (impl / spec / data) | Fix |
+|---|---|---|---|
 ### CI placement
 | Check | Trigger | Budget | Blocking? |
+|---|---|---|---|
 ```
 
 Pact consumer skeleton (JS):

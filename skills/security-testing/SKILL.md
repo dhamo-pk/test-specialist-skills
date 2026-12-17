@@ -48,8 +48,10 @@ Owner / approver / hosts / window / exclusions
 |---|---|---|---|---|---|---|
 ## Test plan
 | Test id | Input or action | Expected safe result | Tool | Env |
+|---|---|---|---|---|
 ## Findings
 | Id | Score | Location | Evidence | Fix |
+|---|---|---|---|---|
 ## CI placement
 ```
 

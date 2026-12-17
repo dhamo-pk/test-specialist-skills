@@ -40,11 +40,14 @@ If missing, write `Assumption: ...` and continue. Never invent fields the schema
 ## LLM output test report: <prompt/feature>
 Model / settings / prompt hash / suite version:
 | check | cases | runs | pass | first-try pass | notes |
+|---|---|---|---|---|---|
 Structure | Groundedness | Consistency | Abstention | Multi-turn | Regression
 ### Flips (model upgrade only)
 | case id | old | new | judgement |
+|---|---|---|---|
 ### Defects
 | id | input | observed | expected | frequency (k of N) |
+|---|---|---|---|---|
 ### Decision
 ship / ship with flag / block, with reason
 ```

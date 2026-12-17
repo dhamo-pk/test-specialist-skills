@@ -43,6 +43,7 @@ Rule of thumb (judgment call, default): investigate any resource above 80% utili
 ## Workload model (open/closed, mix, think time, duration)
 ## Results
 | Endpoint | rps | p50 | p95 | p99 | error % | SLO | Verdict |
+|---|---|---|---|---|---|---|---|
 ## Saturation and bottleneck evidence
 ## Verdict: pass | fail | inconclusive (reason)
 ## Next action (owner, ticket)

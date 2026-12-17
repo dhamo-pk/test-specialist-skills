@@ -51,6 +51,7 @@ Not for: writing the cases in final format (`test-case-writing`), deciding expec
 Technique(s): ...  Coverage: ...
 
 | ID | Req | Technique | Condition (inputs/state) | Expected source | Priority |
+|---|---|---|---|---|---|
 
 ## Coverage statement
 - Partitions: n of n. Boundaries: n. Rules: n of n. Transitions: n of n. Pairs: n of n.

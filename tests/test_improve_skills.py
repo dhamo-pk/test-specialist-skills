@@ -33,6 +33,11 @@ class ParseTests(unittest.TestCase):
     def test_json_in_code_fence(self):
         self.assertEqual(imp.parse_reply("```json\n" + reply() + "\n```")["files"], [])
 
+    def test_empty_reply_raises_value_error(self):
+        for empty in (None, ""):
+            with self.assertRaises(ValueError):
+                imp.parse_reply(empty)
+
     def test_garbage_raises(self):
         with self.assertRaises(ValueError):
             imp.parse_reply("sorry, I cannot")
@@ -45,6 +50,11 @@ class SafePathTests(unittest.TestCase):
     def test_allows_skill_md_and_references(self):
         self.assertTrue(imp.safe_path(self.skill, "SKILL.md"))
         self.assertTrue(imp.safe_path(self.skill, "references/new-topic.md"))
+
+    def test_repo_relative_paths_are_normalized(self):
+        self.assertEqual(imp.normalize_path("api-testing", "skills/api-testing/SKILL.md"), "SKILL.md")
+        self.assertEqual(imp.normalize_path("api-testing", "./references/a.md"), "references/a.md")
+        self.assertEqual(imp.normalize_path("api-testing", "skills/other/SKILL.md"), "skills/other/SKILL.md")
 
     def test_rejects_escape_and_other_types(self):
         for bad in ["../other/SKILL.md", "/etc/passwd", "references/x.sh", "scripts/a.md", "references/../../x.md", ""]:
@@ -99,6 +109,16 @@ class ImproveSkillTests(unittest.TestCase):
         self.assertFalse((self.repo / "README.md").exists())
         self.assertTrue(any("ignored" in l for l in lines))
 
+    def test_claims_are_dropped_when_nothing_was_applied(self):
+        lines = self.run_skill(FakeModel(reply([{"path": "../x.md", "content": "x"}], ["Added a great rule"])))
+        self.assertNotIn("Added a great rule", lines)
+        self.assertTrue(any("No changes applied" in l for l in lines))
+
+    def test_repo_relative_path_edit_is_applied(self):
+        new = self.original.replace("## Workflow", "Fine sentence.\n\n## Workflow", 1)
+        self.run_skill(FakeModel(reply([{"path": "skills/api-testing/SKILL.md", "content": new}])))
+        self.assertEqual(self.skill_md.read_text(), new)
+
     def test_new_reference_file_removed_on_revert(self):
         bad = self.original + "\na \u2014 b\n"
         files = [{"path": "SKILL.md", "content": bad}, {"path": "references/extra.md", "content": "# Extra\n"}]
@@ -152,6 +172,19 @@ class OpenRouterRetryTests(unittest.TestCase):
         call = imp.openrouter_model("k", ["m:free"], sleep=waits.append)
         self.assertEqual(call([{"role": "user", "content": "x"}]), "ok")
         self.assertEqual(waits, [30, 60])
+
+    def test_empty_content_falls_through_to_next_model(self):
+        import io
+        sent = []
+        replies = [None, "ok"]
+        def urlopen(req, timeout):
+            sent.append(json.loads(req.data)["models"])
+            body = {"model": "x", "choices": [{"message": {"content": replies.pop(0)}}]}
+            return io.BytesIO(json.dumps(body).encode())
+        imp.urllib.request.urlopen = urlopen
+        call = imp.openrouter_model("k", ["a:free", "b:free"], sleep=lambda s: None)
+        self.assertEqual(call([]), "ok")
+        self.assertEqual(sent, [["a:free", "b:free"], ["b:free", "a:free"]])
 
     def test_non_retryable_error_raises_without_waiting(self):
         self.fake_urlopen([401])

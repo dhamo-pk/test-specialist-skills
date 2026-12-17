@@ -47,12 +47,15 @@ Not for: only reviewing the text (`requirements-review`), only the overall plan 
 # Requirements to tests: <story>
 ## Stage status
 | Stage | Skill | Artifact | Result |
+|---|---|---|---|
 
 ## Traceability matrix
 | Req ID | Statement | Verdict | Risk | Conditions | Case IDs | Status (Covered/Blocked/Waived) |
+|---|---|---|---|---|---|---|
 
 ## Open questions
 | # | Impact | Question | Blocks |
+|---|---|---|---|
 
 ## Cases
 (see test-case-writing output template)
