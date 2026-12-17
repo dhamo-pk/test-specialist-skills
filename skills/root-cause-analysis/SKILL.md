@@ -28,7 +28,7 @@ Not for: writing the defect ticket (`bug-reporting`), explaining a flaky test (`
 2. Find the boundary: the change or event closest before the first impact. Use `git log --since` between the good and bad versions, deploy records and flag audit logs.
 3. List 2 to 4 hypotheses. For each, name what evidence would confirm and what would refute it. Test the cheapest refutation first.
 4. Reproduce or replay: run the failing input against the bad version and the good version. A cause is confirmed only when toggling it (revert, flag, config) removes the symptom, or a test fails before the fix and passes after.
-5. Classify with these definitions:
+5. Classify each finding as Trigger, Root cause or Contributing factor using these definitions:
    - Trigger: the event that made it visible (traffic spike, deploy, date change).
    - Root cause: the defect or missing control that, if absent, prevents recurrence of this class of failure.
    - Contributing factors: conditions that increased impact or delayed detection.
@@ -46,11 +46,9 @@ Not for: writing the defect ticket (`bug-reporting`), explaining a flaky test (`
 
 ## Timeline (UTC)
 | Time | Event | Source |
-|------|-------|--------|
 
 ## Evidence
 | Claim | Evidence (log line, query, commit) | Confidence |
-|-------|-------------------------------------|------------|
 
 ## Analysis
 - Trigger:
@@ -61,7 +59,6 @@ Not for: writing the defect ticket (`bug-reporting`), explaining a flaky test (`
 
 ## Actions
 | Type (fix/detect/prevent) | Action | Owner | Due | Verified by |
-|---------------------------|--------|-------|-----|-------------|
 
 ## Open questions / evidence gaps
 ```
