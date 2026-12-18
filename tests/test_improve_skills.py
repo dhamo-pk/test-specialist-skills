@@ -140,6 +140,27 @@ class ImproveSkillTests(unittest.TestCase):
         self.assertIn("name: api-testing", sent)
 
 
+class TimeBudgetTests(unittest.TestCase):
+    def test_stops_starting_skills_after_deadline(self):
+        now = [0.0]
+        seen = []
+
+        def improve(repo, name, model):
+            seen.append(name)
+            now[0] += 600  # each skill takes 10 minutes
+            return ["edited"]
+
+        out = imp.run_skills(Path("/r"), ["a", "b", "c"], model=None, deadline_s=900,
+                             clock=lambda: now[0], improve=improve)
+        self.assertEqual(seen, ["a", "b"])
+        self.assertIn("- not started: time budget used up", out)
+
+    def test_all_skills_run_when_time_allows(self):
+        out = imp.run_skills(Path("/r"), ["a", "b"], model=None, deadline_s=900,
+                             clock=lambda: 0.0, improve=lambda r, n, m: ["ok"])
+        self.assertEqual(out.count("- ok"), 2)
+
+
 class ModelListTests(unittest.TestCase):
     def test_empty_or_unset_uses_free_defaults(self):
         for value in (None, "", " , "):
@@ -167,7 +188,7 @@ class OpenRouterRetryTests(unittest.TestCase):
         imp.urllib.request.urlopen = urlopen
 
     def test_retries_rate_limit_then_succeeds(self):
-        self.fake_urlopen([429, 503, 200])
+        self.fake_urlopen([429, 503, 200])  # 3 attempts by default
         waits = []
         call = imp.openrouter_model("k", ["m:free"], sleep=waits.append)
         self.assertEqual(call([{"role": "user", "content": "x"}]), "ok")
@@ -185,6 +206,12 @@ class OpenRouterRetryTests(unittest.TestCase):
         call = imp.openrouter_model("k", ["a:free", "b:free"], sleep=lambda s: None)
         self.assertEqual(call([]), "ok")
         self.assertEqual(sent, [["a:free", "b:free"], ["b:free", "a:free"]])
+
+    def test_hard_stop_raises_before_request(self):
+        self.fake_urlopen([200])
+        call = imp.openrouter_model("k", ["m:free"], sleep=lambda s: None, clock=lambda: 100.0, stop_at=50.0)
+        with self.assertRaises(TimeoutError):
+            call([])
 
     def test_non_retryable_error_raises_without_waiting(self):
         self.fake_urlopen([401])
