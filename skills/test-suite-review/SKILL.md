@@ -51,9 +51,11 @@ Not for: flaky behaviour specifically (use `flaky-test-triage`), choosing what t
 Tests: N | Avg runtime | Line coverage | Mutation score (module, tool) | Verdict
 ## Findings
 | ID | Severity | Location (file:line) | Category | Evidence | Fix |
+|---|---|---|---|---|---|
 (Categories: cannot fail, over-mocking, coupling, naming, slow, coverage gap)
 ## Surviving mutants
 | Location | Mutation | Test that would kill it |
+|---|---|---|
 ## Top 3 actions
 ```
 

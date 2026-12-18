@@ -50,6 +50,7 @@ Not for: writing the cases around the oracle (`test-case-writing`), generating r
 ```markdown
 # Oracle plan: <feature>
 | Behavior | Oracle type | Strength | Check (executable) | Nondeterminism handled | Blind spot |
+|---|---|---|---|---|---|
 ## Test data needed for oracles
 ## Assumptions
 ```

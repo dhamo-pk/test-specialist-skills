@@ -46,10 +46,13 @@ Not for: one-time moves between systems (use `data-migration-validation`), desig
 # Pipeline test plan: <pipeline>
 ## Grain and keys
 | Output | Grain | Business key | Consumer | Owner |
+|---|---|---|---|---|
 ## Quality rules
 | Rule ID | Class | Table.column | Check | Threshold | Severity | Tool |
+|---|---|---|---|---|---|---|
 ## Scenario tests
 | Scenario | Input | Expected | Actual | Pass |
+|---|---|---|---|---|
 (idempotent rerun, duplicate batch, late event, out-of-order CDC, schema change, backfill, mid-run kill)
 ## Gaps and risks
 ```

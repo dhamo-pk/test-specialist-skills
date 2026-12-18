@@ -45,10 +45,12 @@ Config: model, tools, N, date, harness command.
 
 ## Activation
 | Set | Prompts | Fired | Precision | Recall |
+|---|---|---|---|---|
 Misfires: <prompt -> which skill fired>
 
 ## Task results
 | Case | Tier 1 (k/N) | Tier 2 (k/N) | Baseline (k/N) | Previous version (k/N) | Delta |
+|---|---|---|---|---|---|
 
 ## Change verification
 Improved: n. Unchanged: n. Regressed: n (list, blocking).
@@ -56,6 +58,7 @@ Noise band: cases that flipped between runs: n.
 
 ## Cost
 | Arm | Tokens median | Tokens p90 | Seconds median | Tool calls |
+|---|---|---|---|---|
 
 ## Decision
 ship / ship with fixes / hold, with the evidence line for each.

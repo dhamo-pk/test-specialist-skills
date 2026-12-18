@@ -20,3 +20,7 @@ One row per ask, in the user's words. A row closes only with proof.
 | 14 | 2026-12-18 | "i made it public" (info) | noted | |
 | 15 | 2026-12-18 | "possible to add a github actions to auto update the skills on it sonw?" | partial | user chose weekly Claude PRs + Mac sync. Mac sync installed and ran (exit 0). Workflow linted and step logic tested; needs OPENROUTER_API_KEY secret and merge before first real run |
 | 16 | 2026-12-18 | "lets use any free fom open router" | partial | workflow uses free OpenRouter models via scripts/improve_skills.py, 32 tests pass; first live run needs OPENROUTER_API_KEY secret |
+| 17 | 2026-12-18 | "yes" (merge PR #2 + manual run once key is set) | done | PR #2 merged as 249a8be; run 50185938884 succeeded and opened PR #3 |
+| 18 | 2026-12-18 | Bug (found in first run): empty model reply crashed a skill instead of trying the next model | fixed in branch fix/improve-skills-robustness | test_empty_content_falls_through_to_next_model; live recheck pending |
+| 19 | 2026-12-18 | Bug: repo-relative paths from the model were rejected, but its summary still claimed the edits in the PR | fixed in branch fix/improve-skills-robustness | tests for path normalization and dropped claims; live recheck pending |
+| 20 | 2026-12-18 | Bug: model deleted markdown table separator rows; validator did not catch it (PR #3) | fixed in branch fix/improve-skills-robustness | new validator rule; it also found and fixed 78 header-only tables in 32 existing skills |

@@ -43,18 +43,23 @@ Not for: the test cycle summary itself (`test-reporting`), choosing what to test
 
 ## Evidence vs exit criteria
 | Criterion | Status | Evidence link | Note |
+|---|---|---|---|
 
 ## Data safety and rollback
 - Backup: name, ARN or ID, status, time
 - Rollback: command/step, owner, duration, safe after migration? yes/no
 ## Accepted risks
 | Risk | Impact | Accepted by | Expires | Mitigation |
+|---|---|---|---|---|
 ## Conditions (if Conditional Go)
 | Condition | Owner | Due |
+|---|---|---|
 ## Post-deploy verification
 | Check | Expected | Result |
+|---|---|---|
 ## Rollback triggers
 | Signal | Threshold | Window | Authority |
+|---|---|---|---|
 ```
 
 ## Quality checks

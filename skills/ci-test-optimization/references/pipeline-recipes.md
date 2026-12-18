@@ -41,6 +41,7 @@ JUnit XML: `xmllint --xpath '//testcase/@time' results.xml`, or sort `testcase` 
 ```bash
 gh run list --workflow ci.yml --branch main --limit 100 --json databaseId,createdAt,updatedAt,conclusion \
  | jq -r '.[] | [.databaseId, ((.updatedAt|fromdate)-(.createdAt|fromdate))] | @tsv' | sort -k2 -n | awk '{a[NR]=$2} END{print "p50",a[int(NR/2)],"p90",a[int(NR*0.9)]}'
+ |---|---|---|---|---|---|---|
 ```
 
 ## Staged pipeline with fail-fast

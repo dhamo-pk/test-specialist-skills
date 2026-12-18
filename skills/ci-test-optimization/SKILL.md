@@ -45,12 +45,16 @@ Not for: choosing tests for one change (use `regression-test-selection`), fixing
 # CI optimization report: <repo>, <date>
 ## Baseline
 | Lane | Runs/month | Wall p50 | Wall p90 | Queue p50 | Minutes/month | Rerun % |
+|---|---|---|---|---|---|---|
 ## Critical path
 | Job | Minutes | Share |
+|---|---|---|
 ## Changes
 | # | Lever | Expected saving | Measured saving | Risk |
+|---|---|---|---|---|
 ## Gate design
 | Check | Blocks merge | Owner | Max duration |
+|---|---|---|---|
 ## After
 Wall p90 x -> y, minutes/month x -> y, tests run x -> y
 ```

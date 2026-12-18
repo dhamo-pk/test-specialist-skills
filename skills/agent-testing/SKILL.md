@@ -43,10 +43,13 @@ If missing, write `Assumption: ...` and continue. Never run write tools against 
 ```markdown
 ## Agent test report: <agent>, <model/prompt version>
 | task id | goal state check | success (k/5) | steps p50/p95 | tokens | cost | failure class |
+|---|---|---|---|---|---|---|
 ### Tool behavior
 | tool | wrong-tool rate | wrong-arg rate | boundary test | fault test |
+|---|---|---|---|---|
 ### Defects
 | id | task | trajectory excerpt | real-state evidence | frequency |
+|---|---|---|---|---|
 ### Limits
 steps / tokens / time configured and observed maxima
 ```

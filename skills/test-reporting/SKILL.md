@@ -50,10 +50,12 @@ Not for: the go/no-go decision itself (`release-readiness`), writing individual 
 
 ## Defects
 | Severity | Open | Fixed, unverified | Verified | Deferred |
+|---|---|---|---|---|
 Open S1/S2: id - title - impact - workaround - owner
 
 ## Risk coverage
 | Risk / requirement | Tests | Result | Gap |
+|---|---|---|---|
 
 ## Open risks and accepted risks (name who accepted)
 ## Evidence links

@@ -43,8 +43,10 @@ Not for: ongoing pipeline quality rules (use `data-pipeline-testing`), building 
 ## Scope and mapping coverage (tables, columns, unmapped)
 ## Reconciliation
 | Table | Source rows | Target rows | Diff | Hash match | Explained by rule |
+|---|---|---|---|---|---|
 ## Content diffs
 | Table | Column | Keys sampled | Mismatches | Example key | Cause |
+|---|---|---|---|---|---|
 ## Conversion checks (types, encoding, timezone, nulls)
 ## Integrity checks (orphans, duplicates, constraints, sequences)
 ## Dry-run timing vs cutover window

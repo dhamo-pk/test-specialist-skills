@@ -46,13 +46,17 @@ Not for: choosing which inputs to test (use `test-design-techniques`), validatin
 # Test data plan: <feature or suite>
 ## Needs
 | Test or group | Entities and states | Volume | Strategy | Lifetime | Cleanup |
+|---|---|---|---|---|---|
 ## Factories and builders
 | Entity | Factory | Required overrides | Unique fields |
+|---|---|---|---|
 ## Boundary and invalid catalogue
 | Field | Constraint | Values |
+|---|---|---|
 ## Volume and distribution (performance only)
 ## PII handling
 | Source field | Class | Technique | Verified by |
+|---|---|---|---|
 ## Reset and cleanup procedure
 ```
 

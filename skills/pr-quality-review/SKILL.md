@@ -42,9 +42,11 @@ Not for: auditing a whole test suite (`test-suite-review`), picking regression s
 
 ### Behavior to test map
 | Changed behavior (file:line) | Test | Gap |
+|---|---|---|
 
 ### Findings
 | # | Blocking? | Location | Problem and failure scenario | Suggested test or fix |
+|---|---|---|---|---|
 
 ### Risk areas touched
 ### Regression to run

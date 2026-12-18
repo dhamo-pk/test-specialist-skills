@@ -49,9 +49,11 @@ Not for: load capacity (use `performance-testing`), attack scenarios (use `secur
 ## Fault injected (tool, command, duration)
 ## Timeline
 | Time | Event | Signal value |
+|---|---|---|
 ## Result: hypothesis held | partly | failed
 ## Findings
 | ID | Finding | Severity | Evidence | Fix |
+|---|---|---|---|---|
 ## Measured: time to detect, time to recover (RTO), data loss (RPO)
 ## Follow-ups
 ```

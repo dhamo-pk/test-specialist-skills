@@ -43,10 +43,13 @@ If something is missing, write `Assumption: ...` and continue. Never invent traf
 Task / consumer / cost of failure: ...
 ### Failure modes
 | id | failure mode | example | check type | severity |
+|---|---|---|---|---|
 ### Datasets
 | slice | n | source | reviewed by | version |
+|---|---|---|---|---|
 ### Metrics and gates
 | metric | how computed | baseline | gate |
+|---|---|---|---|
 ### Run protocol
 settings, N runs, seeds, CI subset vs full run
 ### Open assumptions

@@ -108,6 +108,14 @@ class ValidateSkillTests(unittest.TestCase):
         (d / "references" / "ok.md").write_text("# ok\n")
         self.assertEqual(self.errors(d), [])
 
+    def test_table_header_without_separator_rejected(self):
+        body = GOOD_BODY + "\n| Time | Event |\n\n## Notes\n"
+        self.assertTrue(any("table" in e for e in self.errors(make_skill(self.root, body=body))))
+
+    def test_table_with_separator_passes(self):
+        body = GOOD_BODY + "\n| Time | Event |\n|------|-------|\n| 1 | a |\n"
+        self.assertEqual(self.errors(make_skill(self.root, body=body)), [])
+
     def test_placeholder_rejected(self):
         errs = self.errors(make_skill(self.root, body=GOOD_BODY + "\nTODO fill in\n"))
         self.assertTrue(any("placeholder" in e for e in errs))

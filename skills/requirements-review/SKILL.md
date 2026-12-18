@@ -44,9 +44,11 @@ Verdict: Ready | Ready with assumptions | Not ready  (X of Y criteria testable)
 
 ## Statements
 | ID | Statement | Verdict | Finding class | Note |
+|---|---|---|---|---|
 
 ## Questions (ranked)
 | # | Impact | Question | Statement IDs | Default assumption if unanswered |
+|---|---|---|---|---|
 
 ## Rewrites
 - R3 (was: "page loads fast")

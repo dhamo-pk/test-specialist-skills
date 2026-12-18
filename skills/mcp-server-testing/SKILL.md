@@ -40,6 +40,7 @@ Verify that an MCP server exposes accurate tools, rejects bad input safely, fail
 |---|---|---|---|---|---|---|---|---|
 ## Findings
 | Id | Tool | Test | Expected | Actual | Severity |
+|---|---|---|---|---|---|
 ```
 
 ## Quality checks

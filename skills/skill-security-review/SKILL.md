@@ -48,9 +48,11 @@ Scope: files reviewed <n>, scripts <n>, binaries <n>.
 
 ## Permissions requested vs needed
 | Permission | Needed for stated purpose? | Action |
+|---|---|---|
 
 ## Network destinations
 | Host | Called from | Data sent |
+|---|---|---|
 
 ## Not covered
 - ...
