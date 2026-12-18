@@ -21,7 +21,7 @@ Turn a feature into a short threat model, a prioritised test list and a CI place
 
 ## Workflow
 
-1. Confirm authorization and scope in writing. Record who approved, the scope and the window. No approval for third-party systems means stop at step 7.
+1. Confirm authorization and scope in writing. Record who approved, the scope and the window. Without approval for third-party systems, proceed only to step 7 (static analysis).
 2. Draw the data flows as a list: source, destination, data, protocol, trust boundary crossed.
 3. For each flow apply STRIDE (Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege). Write a threat only when it is plausible for that flow; skip the rest with "n/a".
 4. Rate each threat: likelihood 1-3 times impact 1-3. Default: test score 6 and above now, 3-4 next, below 3 log only.
@@ -53,6 +53,8 @@ Owner / approver / hosts / window / exclusions
 | Id | Score | Location | Evidence | Fix |
 |---|---|---|---|---|
 ## CI placement
+| Tool class | Example | Runs | Blocking |
+|---|---|---|---|
 ```
 
 ZAP baseline example: `docker run -t ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t https://staging.example.test -m 5`
