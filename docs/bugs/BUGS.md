@@ -32,3 +32,4 @@ One row per ask, in the user's words. A row closes only with proof.
 | 26 | 2026-12-18 | Bug: run 50187812765 was cancelled at the 30 min job limit; free models took 12+ min per request and the script had no time budget | fixed in branch fix/improve-skills-time-budget | 42 tests pass; live run 50194547885 finished in 33 min and opened PR #8 |
 | 27 | 2026-12-18 | "Create skill for" (pasted 12-section local business website checklist) | done, PR #7 | local-business-website-qa: 169 checks (all 12 sections, 7 added, 2 pairs merged); read-only checks run live against example.com |
 | 28 | 2026-12-18 | "merge ordeer - as per you.." | done | merged #6 (1ba2f8c), #8 rebuilt to its 1 skill edit (da2675e), then #7; Mac sync run after |
+| 29 | 2026-12-18 | Follow-up from run 50194547885: glm never answered and a prose reply skipped a skill | fixed in branch fix/improve-skills-model-order | nemotron first; a reply with no JSON now tries the next model; 44 tests pass |
