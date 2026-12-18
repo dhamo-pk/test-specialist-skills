@@ -1,6 +1,6 @@
 ---
 name: data-pipeline-testing
-description: Test batch and streaming data pipelines for data quality, idempotent reruns, late and duplicate events, schema evolution, CDC ordering and backfills, with dbt tests or Great Expectations. Use when building or reviewing ETL, ELT or streaming jobs, or when a dashboard number is wrong and the pipeline is suspected.
+description: Validate batch and streaming data pipelines for data quality, idempotent reruns, late and duplicate events, schema evolution, CDC ordering and backfills, with dbt tests or Great Expectations. Use when building or reviewing ETL, ELT or streaming jobs, or when a dashboard number is wrong and the pipeline is suspected.
 ---
 
 # Data Pipeline Testing

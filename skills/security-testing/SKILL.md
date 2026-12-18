@@ -1,6 +1,6 @@
 ---
 name: security-testing
-description: Plan defensive security testing: lightweight STRIDE threat modeling, OWASP Top 10 test ideas, secrets review and placement of SCA, SAST and DAST tools. Use when threat modeling a feature, adding security checks to CI, or reviewing an application you own or are authorized in writing to test.
+description: "Plan defensive security testing: lightweight STRIDE threat modeling, OWASP Top 10 test ideas, secrets review and placement of SCA, SAST and DAST tools. Use when threat modeling a feature, adding security checks to CI, or reviewing an application you own or are authorized in writing to test."
 ---
 
 # Security testing

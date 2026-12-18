@@ -31,7 +31,7 @@ Not for: writing the cases around the oracle (`test-case-writing`), generating r
 5. Combine a strong oracle on key cases with cheap invariants on all cases.
 6. Record oracle strength: Strong (independent exact value), Medium (property or relation that rules out most errors), Weak (smoke or shape only).
 7. Document the blind spot: the class of defects this oracle cannot see.
-8. If two oracles disagree, investigate the oracle first; many "failures" are oracle bugs.
+8. If two oracles disagree, investigate the oracle first: a wrong oracle produces false "failures".
 
 ### Oracle ladder
 

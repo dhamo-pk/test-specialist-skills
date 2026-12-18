@@ -1,6 +1,6 @@
 ---
 name: eu-cybersecurity-compliance
-description: Decide and test EU cybersecurity obligations: NIS2 (essential or important entity, Art. 21 measures, incident reporting), DORA for financial entities (ICT risk, incident reporting, resilience testing, third-party register) and the Cyber Resilience Act for products with digital elements. Use when a company or product may fall under NIS2, DORA or CRA.
+description: "Find and test the EU cybersecurity obligations that apply: NIS2 (essential or important entity, Art. 21 measures, incident reporting), DORA for financial entities (ICT risk, incident reporting, resilience testing, third-party register) and the Cyber Resilience Act for products with digital elements. Use when a company or product may fall under NIS2, DORA or CRA."
 ---
 
 # EU cybersecurity compliance
@@ -20,7 +20,7 @@ Run an applicability decision first, then build a gap table and tests for the re
 
 1. Applicability decision (record the answer for each):
    - DORA: financial entity in scope (banks, insurers, payment and e-money, investment firms, crypto-asset providers and others) or ICT third-party provider to one. DORA applies since 17 Jan 2025 and is lex specialis for those entities against NIS2.
-   - NIS2: medium or large entity in an Annex I (high criticality) or Annex II (other critical) sector = essential or important; some entities regardless of size. National transposition laws differ, so name the country law.
+   - NIS2: medium or large entity in an Annex I (high criticality) or Annex II (other critical) sector = essential or important; entities listed in Art. 2(2) (e.g. DNS providers, TLD registries, qualified trust services) regardless of size. National transposition laws differ, so name the country law.
    - CRA: product with digital elements placed on the EU market (not covered by sector rules that exclude it).
 2. NIS2 checks: Art. 21 risk measures (risk analysis, incident handling, business continuity, supply chain security, secure acquisition and development, vulnerability handling, effectiveness assessment, cyber hygiene and training, cryptography, access control, MFA); management body approval and training (Art. 20). Reporting: early warning within 24 hours of awareness, incident notification within 72 hours, final report within one month. Test by running a timed incident drill.
 3. DORA checks: ICT risk management framework approved by management; incident classification with major-incident reporting (initial, intermediate, final reports; verify current RTS times); digital operational resilience testing, with threat-led penetration testing (TLPT) at least every three years for designated entities; register of information on ICT third-party arrangements; exit plans and contract clauses.

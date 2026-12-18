@@ -5,7 +5,7 @@ description: Decide which compliance frameworks apply to a product or organisati
 
 # Compliance scoping
 
-Turn a few facts about the business into a reasoned applicability matrix and an ordered roadmap. This is engineering and QA support, not legal advice: every conclusion needs confirmation by a qualified person (lawyer, DPO or auditor). Status checked 2026-12-18; re-verify dates in [references/framework-facts.md](references/framework-facts.md) against the official source before advising.
+Turn the key facts about the business into a reasoned applicability matrix and an ordered roadmap. This is engineering and QA support, not legal advice: every conclusion needs confirmation by a qualified person (lawyer, DPO or auditor). Status checked 2026-12-18; re-verify dates in [references/framework-facts.md](references/framework-facts.md) against the official source before advising.
 
 ## When to use
 

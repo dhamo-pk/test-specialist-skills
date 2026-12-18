@@ -1,6 +1,6 @@
 ---
 name: gdpr-compliance-review
-description: Review a product for GDPR and ePrivacy readiness and write tests for it: data inventory and ROPA, lawful basis, consent and cookies, data subject rights end to end, retention, processors, transfers, breach drill, PII in logs and test data. Use when preparing a privacy review, a DPIA, a launch in the EU, or an audit.
+description: "Review a product for GDPR and ePrivacy readiness and write tests for it: data inventory and ROPA, lawful basis, consent and cookies, data subject rights end to end, retention, processors, transfers, breach drill, PII in logs and test data. Use when preparing a privacy review, a DPIA, a launch in the EU, or an audit."
 ---
 
 # GDPR compliance review

@@ -1,11 +1,11 @@
 ---
 name: llm-evaluation-design
-description: Design an evaluation strategy for an LLM feature - tasks, failure modes, datasets, metrics, baselines, sample sizes and CI regression gates. Use when starting or fixing evals for a prompt, model or LLM-backed feature, when "it seems better" is the only evidence, or when choosing between models or prompt versions.
+description: Plan an evaluation strategy for an LLM feature - tasks, failure modes, datasets, metrics, baselines, sample sizes and CI regression gates. Use when starting or fixing evals for a prompt, model or LLM-backed feature, when "it seems better" is the only evidence, or when choosing between models or prompt versions.
 ---
 
 # LLM evaluation design
 
-Produce an eval plan that can answer one question with evidence: is version B at least as good as version A on the cases that matter, and by how much?
+Produce an eval plan that can answer one question with evidence: does version B score at least as high as version A on the cases that matter, and by how much?
 
 ## When to use
 
@@ -34,7 +34,7 @@ If something is missing, write `Assumption: ...` and continue. Never invent traf
 6. **Size it.** For a pass rate p on n cases the 95% interval is about +/- 1.96*sqrt(p(1-p)/n). At p=0.9, n=100 gives +/- 6 points: too wide to detect a 3 point change. Use paired comparison on the same cases and report discordant pairs (A pass B fail, A fail B pass).
 7. **Define the gate.** Example default: no slice drops more than 3 points, no critical failure mode regresses at all, overall not below baseline minus the interval. Hard-fail cases (safety, schema) gate at 100%.
 8. **Wire to CI** with a small fast subset (about 30 cases, under 2 minutes) on every change, and the full set nightly or on prompt/model change.
-9. **Guard against leakage**: keep a held-out test split never used for prompt tuning; do not paste test cases into prompts or few-shot examples; refresh 10% of cases each quarter.
+9. **Guard against leakage**: keep a held-out test split never used for prompt tuning; do not paste test cases into prompts or in-prompt examples; refresh 10% of cases each quarter.
 
 ## Output
 

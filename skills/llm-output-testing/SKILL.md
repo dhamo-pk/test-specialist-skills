@@ -1,6 +1,6 @@
 ---
 name: llm-output-testing
-description: Test the behavior of a prompt or model inside an application - JSON schema validity, groundedness, consistency across runs and paraphrases, abstention, multi-turn behavior, prompt regression and model-upgrade validation. Use when shipping or changing a prompt, switching model versions, or when outputs are occasionally malformed, invented or inconsistent.
+description: Validate the behavior of a prompt or model inside an application - JSON schema validity, groundedness, consistency across runs and paraphrases, abstention, multi-turn behavior, prompt regression and model-upgrade validation. Use when shipping or changing a prompt, switching model versions, or when outputs are occasionally malformed, invented or inconsistent.
 ---
 
 # LLM output testing

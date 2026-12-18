@@ -1,6 +1,6 @@
 ---
 name: test-design-techniques
-description: Pick and apply equivalence partitioning, boundary value analysis, decision tables, state transition testing, pairwise combinatorial testing and cause-effect graphing to derive test conditions from a specification. Use when turning a requirement into test conditions, when a feature has many inputs or rules, or when asked how many cases are enough.
+description: Pick and apply equivalence partitioning, boundary value analysis, decision tables, state transition testing, pairwise combinatorial testing and cause-effect graphing to derive test conditions from a specification. Use when turning a requirement into test conditions, when a feature has three or more inputs or rules, or when asked what case count is enough.
 ---
 
 # Test Design Techniques
@@ -24,7 +24,7 @@ Not for: writing the cases in final format (`test-case-writing`), deciding expec
 
 ## Workflow
 
-1. Classify the input shape using the selector table below. Several shapes in one feature means several techniques.
+1. Classify the input shape using the selector table below. A feature with two or more shapes needs one technique per shape.
 2. Apply the technique, using its recipe in [technique-catalog](references/technique-catalog.md).
 3. Record each condition as `ID, technique, condition, expected-source` and tie it to a requirement ID.
 4. Merge duplicates: two conditions that exercise the same partition and the same expected result collapse into one.
@@ -38,7 +38,7 @@ Not for: writing the cases in final format (`test-case-writing`), deciding expec
 |-------------|-----------|-----------------|
 | One numeric or date range | Equivalence partitioning + boundary values | Each partition once; min-1, min, max, max+1 |
 | Set of categories or enum | Equivalence partitioning | One value per class plus one invalid |
-| Several conditions leading to outcomes | Decision table | Every rule column once |
+| Two or more conditions combining into outcomes | Decision table | Every rule column once |
 | Behavior depends on history or status | State transition | Every transition; pairs for risky ones |
 | 3 or more parameters with 2+ values each | Pairwise (all-pairs) | Every value pair appears in some case |
 | Complex logic with hidden causes | Cause-effect graph, then decision table | Every effect from each cause path |

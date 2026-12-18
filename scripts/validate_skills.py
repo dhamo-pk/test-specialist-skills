@@ -46,8 +46,28 @@ def parse_frontmatter(text: str):
     for line in text[4:end].splitlines():
         if ":" in line and not line.startswith(" "):
             key, _, val = line.partition(":")
-            fm[key.strip()] = val.strip()
+            fm[key.strip()] = unquote(val.strip())
     return fm, text[end + 5:]
+
+
+def unquote(val: str) -> str:
+    if len(val) >= 2 and val[0] == val[-1] == '"':
+        return val[1:-1].replace('\\"', '"').replace("\\\\", "\\")
+    if len(val) >= 2 and val[0] == val[-1] == "'":
+        return val[1:-1].replace("''", "'")
+    return val
+
+
+def yaml_problems(text: str) -> list:
+    """Unquoted values that strict YAML parsers reject (": " or " #" inside a plain scalar)."""
+    end = text.find("\n---\n", 4)
+    bad = []
+    for line in text[4:end].splitlines():
+        key, _, val = line.partition(":")
+        val = val.strip()
+        if val and val[0] not in "\"'" and (": " in val or " #" in val):
+            bad.append(key.strip())
+    return bad
 
 
 def check_text(label: str, text: str, base: Path) -> list:
@@ -88,6 +108,8 @@ def validate_skill(skill_dir: Path) -> list:
     fm, body = parse_frontmatter(text)
     if fm is None:
         return errs + [f"{name}: missing or malformed frontmatter"]
+    for key in yaml_problems(text):
+        errs.append(f"{name}: frontmatter '{key}' is not valid YAML: quote it (it contains ': ' or ' #')")
     extra = set(fm) - ALLOWED_KEYS
     if extra:
         errs.append(f"{name}: unexpected frontmatter keys {sorted(extra)}")

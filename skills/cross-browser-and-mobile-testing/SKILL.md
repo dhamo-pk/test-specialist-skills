@@ -1,6 +1,6 @@
 ---
 name: cross-browser-and-mobile-testing
-description: Choose a browser and device test matrix from analytics, cover responsive breakpoints, decide emulator versus real device, and test mobile-specific conditions such as throttled networks, interruptions, permissions, orientation and the soft keyboard. Use when planning browser or mobile coverage or investigating a bug that only occurs on some browsers or devices.
+description: Plan a browser and device test matrix from analytics, cover responsive breakpoints, decide emulator versus real device, and test mobile-specific conditions such as throttled networks, interruptions, permissions, orientation and the soft keyboard. Use when planning browser or mobile coverage or investigating a bug that only occurs on specific browsers or devices.
 ---
 
 # Cross-browser and mobile testing

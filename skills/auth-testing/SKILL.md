@@ -1,6 +1,6 @@
 ---
 name: auth-testing
-description: Test authentication, authorization and session handling: login, MFA, lockout, reset, token expiry and revocation, JWT pitfalls, role-by-resource-by-action matrices, IDOR and tenant isolation. Use when reviewing or testing login flows, access control, API tokens or sessions in an application you own or are authorized to test.
+description: "Check authentication, authorization and session handling: login, MFA, lockout, reset, token expiry and revocation, JWT pitfalls, role-by-resource-by-action matrices, IDOR and tenant isolation. Use when reviewing or testing login flows, access control, API tokens or sessions in an application you own or are authorized to test."
 ---
 
 # Auth testing

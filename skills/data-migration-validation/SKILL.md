@@ -5,7 +5,7 @@ description: Prove a data migration is complete and correct using row counts, ch
 
 # Data Migration Validation
 
-Produce evidence that every source record arrived once, unchanged where it should be and transformed correctly where it should not be, before and after cutover.
+Produce evidence that every source record arrived once, unchanged where no change was intended and transformed to the mapping spec where it was, before and after cutover.
 
 ## When to use
 

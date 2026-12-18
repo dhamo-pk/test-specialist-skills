@@ -10,7 +10,7 @@ Turn "is it fast enough" into a measured answer: an SLO, a workload model that m
 ## When to use
 
 - A release, migration or infra change could alter latency, throughput or cost.
-- Someone needs a capacity number ("how many users before it breaks").
+- Someone needs a capacity number ("what user count breaks it").
 - A production slowdown needs reproducing in a test environment.
 
 Not for: failure injection (use `resilience-testing`), correctness of API responses (use `api-testing`), or CI speed (use `ci-test-optimization`).

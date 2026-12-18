@@ -1,6 +1,6 @@
 ---
 name: eu-ai-act-compliance
-description: Assess a system against the EU AI Act: role (provider, deployer, importer, distributor), risk class (prohibited, high-risk, transparency, minimal), GPAI duties, AI literacy, current application dates after the 2026 omnibus, and testable high-risk requirements. Use when building, buying or deploying AI for the EU market.
+description: "Check a system against the EU AI Act: role (provider, deployer, importer, distributor), risk class (prohibited, high-risk, transparency, minimal), GPAI duties, AI literacy, current application dates after the 2026 omnibus, and testable high-risk requirements. Use when building, buying or deploying AI for the EU market."
 ---
 
 # EU AI Act compliance
@@ -18,9 +18,9 @@ Classify an AI system, find the obligations that apply on which date, and turn h
 
 ## Workflow
 
-1. Is it an "AI system" under Art. 3? Infers outputs from input with some autonomy. If a plain rules engine, record why not.
-2. Role per system: provider (develops or places on market under own name), deployer (uses under its authority), importer, distributor. One company can hold several roles; a deployer that modifies purpose or puts its name on it can become a provider.
-3. Screen prohibited practices (Art. 5): manipulation, exploitation of vulnerabilities, social scoring, untargeted face scraping, emotion inference at work or school, biometric categorisation of sensitive traits, some predictive policing and real-time remote biometric identification; plus the added prohibition on generating non-consensual intimate content or child abuse material (applies from 2 Dec 2026). Any match = stop and escalate.
+1. Is it an "AI system" under Art. 3? Infers outputs from input and operates with varying levels of autonomy. If a plain rules engine, record why not.
+2. Role per system: provider (develops or places on market under own name), deployer (uses under its authority), importer, distributor. One company can hold more than one role; a deployer that modifies purpose or puts its name on it can become a provider.
+3. Screen prohibited practices (Art. 5): manipulation, exploitation of vulnerabilities, social scoring, untargeted face scraping, emotion inference at work or school, biometric categorisation of sensitive traits, predictive policing based solely on profiling and real-time remote biometric identification; plus the added prohibition on generating non-consensual intimate content or child abuse material (applies from 2 Dec 2026). Any match = stop and escalate.
 4. High-risk? Annex I (AI as a safety component of regulated products) or Annex III (biometrics, critical infrastructure, education, employment, essential services such as credit, law enforcement, migration, justice). Check the Art. 6(3) exception reasoning and record it.
 5. Transparency (Art. 50): chatbots disclose AI; synthetic content marked in machine-readable form; deepfakes labelled; emotion recognition and biometric categorisation users informed.
 6. GPAI (Art. 53-55): if you provide a general-purpose model, you need technical documentation, copyright policy, training-content summary, and extra duties for systemic-risk models.

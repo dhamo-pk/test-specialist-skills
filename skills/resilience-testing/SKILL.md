@@ -24,7 +24,7 @@ Not for: load capacity (use `performance-testing`), attack scenarios (use `secur
 
 ## Workflow
 
-1. **Map failure points.** For each dependency list the failure modes: down, slow (latency 10x), error responses (5xx, 429), partial (some requests), corrupt response, DNS failure, expired credential.
+1. **Map failure points.** For each dependency list the failure modes: down, slow (latency 10x), error responses (5xx, 429), partial (a share of requests fail), corrupt response, DNS failure, expired credential.
 2. **Rank** by impact on the critical flow times likelihood; test the top 5 first.
 3. **Define steady state** as 2-3 measurable signals (e.g. checkout success rate above 99%, p95 under 800 ms).
 4. **Write the hypothesis**: "When <dependency> returns 503 for 5 minutes, checkout success stays above 95% via <fallback>, and the circuit opens within 30 s."

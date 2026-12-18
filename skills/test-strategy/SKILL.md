@@ -26,7 +26,7 @@ Not for: scoring individual risks (`risk-based-testing`), deriving cases (`test-
 ## Workflow
 
 1. Define scope. List In scope and Out of scope as bullet lists; each Out item gets a reason and an owner who accepts the gap.
-2. Choose levels using the table in [levels-and-criteria](references/levels-and-criteria.md). Default split for a service: many unit, a moderate number of integration/contract, few E2E. Justify any deviation in one line.
+2. Choose levels using the table in [levels-and-criteria](references/levels-and-criteria.md). Default split for a service: most tests at unit level, fewer at integration/contract, and E2E only for critical journeys. Justify any deviation in one line.
 3. For each level state: who writes it, where it runs (local, PR, nightly), and a target such as "unit under 5 min on PR".
 4. Name environments (local, CI, staging, prod-like) and for each: data source, who can deploy, what is mocked. Mark "unavailable" environments as risks, not as gaps to ignore.
 5. Define test data approach: synthetic by default, masked copies only if compliance allows; name refresh cadence and the reset method.

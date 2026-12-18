@@ -1,6 +1,6 @@
 ---
 name: ui-visual-polish
-description: Make an existing screen look finished and consistent by measuring it, not eyeballing it: screenshots at 390, 1280 and 1600 px, a DOM script for type, color, radius, spacing and control sizes, and white space hole detection. Use when a UI looks uneven, sparse or inconsistent, before a design sign-off, or when fixing visual debt app-wide.
+description: "Make an existing screen look finished and consistent by measuring it, not eyeballing it: screenshots at 390, 1280 and 1600 px, a DOM script for type, color, radius, spacing and control sizes, and white space hole detection. Use when a UI looks uneven, sparse or inconsistent, before a design sign-off, or when fixing visual debt app-wide."
 ---
 
 # UI visual polish
