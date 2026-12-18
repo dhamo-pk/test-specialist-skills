@@ -166,8 +166,14 @@ class ModelListTests(unittest.TestCase):
         for value in (None, "", " , "):
             self.assertEqual(imp.model_list(value), imp.DEFAULT_MODELS.split(","))
 
+    def test_nemotron_is_tried_first(self):
+        self.assertTrue(imp.model_list(None)[0].startswith("nvidia/nemotron"))
+
     def test_custom_list(self):
         self.assertEqual(imp.model_list("a:free, b:free"), ["a:free", "b:free"])
+
+
+OK = '{"files": [], "summary": ["No changes"]}'
 
 
 class OpenRouterRetryTests(unittest.TestCase):
@@ -183,7 +189,7 @@ class OpenRouterRetryTests(unittest.TestCase):
             code = codes.pop(0)
             if code != 200:
                 raise imp.urllib.error.HTTPError(req.full_url, code, "err", {}, io.BytesIO(b""))
-            body = json.dumps({"choices": [{"message": {"content": "ok"}}]}).encode()
+            body = json.dumps({"choices": [{"message": {"content": OK}}]}).encode()
             return io.BytesIO(body)
         imp.urllib.request.urlopen = urlopen
 
@@ -191,21 +197,31 @@ class OpenRouterRetryTests(unittest.TestCase):
         self.fake_urlopen([429, 503, 200])  # 3 attempts by default
         waits = []
         call = imp.openrouter_model("k", ["m:free"], sleep=waits.append)
-        self.assertEqual(call([{"role": "user", "content": "x"}]), "ok")
+        self.assertEqual(call([{"role": "user", "content": "x"}]), OK)
         self.assertEqual(waits, [30, 60])
 
     def test_empty_content_falls_through_to_next_model(self):
         import io
         sent = []
-        replies = [None, "ok"]
+        replies = [None, OK]
         def urlopen(req, timeout):
             sent.append(json.loads(req.data)["models"])
             body = {"model": "x", "choices": [{"message": {"content": replies.pop(0)}}]}
             return io.BytesIO(json.dumps(body).encode())
         imp.urllib.request.urlopen = urlopen
         call = imp.openrouter_model("k", ["a:free", "b:free"], sleep=lambda s: None)
-        self.assertEqual(call([]), "ok")
+        self.assertEqual(call([]), OK)
         self.assertEqual(sent, [["a:free", "b:free"], ["b:free", "a:free"]])
+
+    def test_prose_reply_without_json_falls_through_to_next_model(self):
+        import io
+        replies = ["Here are my thoughts on the skill.", OK]
+        def urlopen(req, timeout):
+            body = {"model": "x", "choices": [{"message": {"content": replies.pop(0)}}]}
+            return io.BytesIO(json.dumps(body).encode())
+        imp.urllib.request.urlopen = urlopen
+        call = imp.openrouter_model("k", ["a:free", "b:free"], sleep=lambda s: None)
+        self.assertEqual(call([]), OK)
 
     def test_hard_stop_raises_before_request(self):
         self.fake_urlopen([200])

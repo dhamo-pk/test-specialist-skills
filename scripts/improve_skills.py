@@ -18,7 +18,7 @@ from pathlib import Path, PurePosixPath
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from validate_skills import validate_skill  # noqa: E402
 
-DEFAULT_MODELS = "z-ai/glm-5.3:free,nvidia/nemotron-3-ultra-550b-a55b:free,openrouter/free"
+DEFAULT_MODELS = "nvidia/nemotron-3-ultra-550b-a55b:free,z-ai/glm-5.3:free,openrouter/free"
 API_URL = "https://openrouter.ai/api/v1/chat/completions"
 REF_RE = re.compile(r"^references/[a-z0-9][a-z0-9-]*\.md$")
 
@@ -160,14 +160,15 @@ def openrouter_model(api_key: str, models: list, sleep=time.sleep, attempts: int
                 sleep(30 * (attempt + 1))
 
     def call(messages):
-        # An empty reply does not trigger OpenRouter's own fallback, so rotate the list and ask again.
+        # An empty or prose-only reply does not trigger OpenRouter's own fallback,
+        # so rotate the list and ask again.
         for i in range(len(models)):
             used, content = request(models[i:] + models[:i], messages)
-            if content and content.strip():
+            if content and "{" in content and "}" in content:
                 print(f"  model used: {used}", file=sys.stderr)
                 return content
-            print(f"  empty reply from {used}, trying next model", file=sys.stderr)
-        raise RuntimeError("every model returned an empty reply")
+            print(f"  no JSON in reply from {used}, trying next model", file=sys.stderr)
+        raise RuntimeError("no model returned a JSON reply")
     return call
 
 
