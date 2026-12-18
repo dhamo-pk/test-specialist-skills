@@ -24,3 +24,7 @@ One row per ask, in the user's words. A row closes only with proof.
 | 18 | 2026-12-18 | Bug (found in first run): empty model reply crashed a skill instead of trying the next model | fixed in branch fix/improve-skills-robustness | test_empty_content_falls_through_to_next_model; live recheck pending |
 | 19 | 2026-12-18 | Bug: repo-relative paths from the model were rejected, but its summary still claimed the edits in the PR | fixed in branch fix/improve-skills-robustness | tests for path normalization and dropped claims; live recheck pending |
 | 20 | 2026-12-18 | Bug: model deleted markdown table separator rows; validator did not catch it (PR #3) | fixed in branch fix/improve-skills-robustness | new validator rule; it also found and fixed 78 header-only tables in 32 existing skills |
+| 21 | 2026-12-18 | "check if pr 4 ran with new model if all ok thne yes" | open | |
+| 22 | 2026-12-18 | "research and all, compliance skill , gdpr , soc, iso, eu mainly.." | done in branch | 7 skills, web-researched; AI Act dates rechecked by me; validator 51/0 |
+| 23 | 2026-12-18 | "research about ux skill to finetune beatufy the ux ui .-you can take refe frm my dhamo ux qa skill" | done in branch | ui-visual-polish, ux-flow-review; WCAG 2.5.8 and CWV figures rechecked at w3.org and web.dev; TS scripts pass tsc --strict |
+| 24 | 2026-12-18 | "once done, pr pls" | open | |

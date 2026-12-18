@@ -18,7 +18,15 @@
 - Actions are pinned to commit SHAs. The repo is public, so Actions minutes are free (CI budget policy).
 - Mac: a separate clone in `~/.claude/skill-sources/` feeds `~/.claude/skills/`, so installed skills always equal `main` and work in progress never reaches them. The sync script is copied outside the clone so a pull cannot change what launchd runs.
 
+## D-004 Compliance and UX skills (2026-12-18)
+
+- 7 compliance skills, EU first (GDPR, NIS2, DORA, CRA, AI Act, EAA) plus SOC 2 and ISO 27001. Each says it is not legal advice, carries "Status checked 2026-12-18" and lists official sources; dates must be re-verified before advising.
+- Facts that move: AI Act high-risk dates were postponed by Regulation (EU) 2026/1744 (Annex III 2 Dec 2027, Annex I 2 Aug 2028); the GDPR digital omnibus is still a proposal (skills test against the 72 hour breach rule); EN 301 549 v4.1.1 (WCAG 2.2) not yet cited in the Official Journal on the check date.
+- Re-check these skills at least every 6 months or when one of these laws changes.
+- 2 UX skills built on the owner's UX rules, written generally (no project or personal details, repo is public).
+
 ## Tech Debt Log
 
 | Date | Item | Severity |
 |------|------|----------|
+| 2026-12-18 | Several compliance facts are from secondary sources (NIS2 transposition count, DORA reporting hours, EAA transitional periods); re-verify at the official source | LOW |
