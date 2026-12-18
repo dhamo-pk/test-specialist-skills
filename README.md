@@ -1,6 +1,6 @@
 # Test specialist skills
 
-51 agent skills for QA and test engineering, compliance (EU first), UX polish and skill engineering: planning, test design, API, UI, security, performance, data, test-suite health, AI and LLM quality, reporting and release workflows, and reviewing, evaluating and security-checking skills themselves.
+52 agent skills for QA and test engineering, compliance (EU first), UX polish and skill engineering: planning, test design, API, UI, security, performance, data, test-suite health, AI and LLM quality, reporting and release workflows, and reviewing, evaluating and security-checking skills themselves.
 
 Each skill is a folder with a `SKILL.md` (the entry point) and, where useful, `references/` files the agent opens only when needed. All skills follow [docs/skill-style-guide.md](docs/skill-style-guide.md).
 
@@ -26,6 +26,7 @@ cp -R skills/api-testing /path/to/project/.claude/skills/
 | AI quality | `llm-evaluation-design`, `llm-judge-design`, `llm-output-testing`, `rag-evaluation`, `ai-safety-testing`, `agent-testing`, `ai-generated-code-review` |
 | Compliance (EU first, not legal advice) | `compliance-scoping`, `gdpr-compliance-review`, `soc2-readiness`, `iso27001-readiness`, `eu-ai-act-compliance`, `eu-cybersecurity-compliance` (NIS2, DORA, CRA), `european-accessibility-act` |
 | UX and UI polish | `ui-visual-polish`, `ux-flow-review` |
+| Client websites | `local-business-website-qa` (launch, takeover and monthly checks for local service business sites) |
 | Skill engineering | `skill-authoring-review`, `skill-evaluation`, `skill-security-review` |
 | Reporting and workflows | `exploratory-testing`, `bug-reporting`, `root-cause-analysis`, `test-reporting`, `release-readiness` (workflow), `pr-quality-review` (workflow) |
 
