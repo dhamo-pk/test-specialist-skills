@@ -21,10 +21,12 @@ One row per ask, in the user's words. A row closes only with proof.
 | 15 | 2026-12-18 | "possible to add a github actions to auto update the skills on it sonw?" | partial | user chose weekly Claude PRs + Mac sync. Mac sync installed and ran (exit 0). Workflow linted and step logic tested; needs OPENROUTER_API_KEY secret and merge before first real run |
 | 16 | 2026-12-18 | "lets use any free fom open router" | partial | workflow uses free OpenRouter models via scripts/improve_skills.py, 32 tests pass; first live run needs OPENROUTER_API_KEY secret |
 | 17 | 2026-12-18 | "yes" (merge PR #2 + manual run once key is set) | done | PR #2 merged as 249a8be; run 50185938884 succeeded and opened PR #3 |
-| 18 | 2026-12-18 | Bug (found in first run): empty model reply crashed a skill instead of trying the next model | fixed in branch fix/improve-skills-robustness | test_empty_content_falls_through_to_next_model; live recheck pending |
-| 19 | 2026-12-18 | Bug: repo-relative paths from the model were rejected, but its summary still claimed the edits in the PR | fixed in branch fix/improve-skills-robustness | tests for path normalization and dropped claims; live recheck pending |
-| 20 | 2026-12-18 | Bug: model deleted markdown table separator rows; validator did not catch it (PR #3) | fixed in branch fix/improve-skills-robustness | new validator rule; it also found and fixed 78 header-only tables in 32 existing skills |
-| 21 | 2026-12-18 | "check if pr 4 ran with new model if all ok thne yes" | open | |
-| 22 | 2026-12-18 | "research and all, compliance skill , gdpr , soc, iso, eu mainly.." | done in branch | 7 skills, web-researched; AI Act dates rechecked by me; validator 51/0 |
-| 23 | 2026-12-18 | "research about ux skill to finetune beatufy the ux ui .-you can take refe frm my dhamo ux qa skill" | done in branch | ui-visual-polish, ux-flow-review; WCAG 2.5.8 and CWV figures rechecked at w3.org and web.dev; TS scripts pass tsc --strict |
-| 24 | 2026-12-18 | "once done, pr pls" | open | |
+| 18 | 2026-12-18 | Bug (found in first run): empty model reply crashed a skill instead of trying the next model | fixed, PR #4 merged (14ef067) | test_empty_content_falls_through_to_next_model; live recheck pending |
+| 19 | 2026-12-18 | Bug: repo-relative paths from the model were rejected, but its summary still claimed the edits in the PR | fixed, PR #4 merged (14ef067) | tests for path normalization and dropped claims; live recheck pending |
+| 20 | 2026-12-18 | Bug: model deleted markdown table separator rows; validator did not catch it (PR #3) | fixed, PR #4 merged (14ef067) | new validator rule; it also found and fixed 78 header-only tables in 32 existing skills |
+| 21 | 2026-12-18 | "check if pr 4 ran with new model if all ok thne yes" | done | PR #4 run used nemotron via OpenRouter; merged |
+| 22 | 2026-12-18 | "research and all, compliance skill , gdpr , soc, iso, eu mainly.." | done, PR #5 merged (560b2f4) | 7 skills, web-researched; AI Act dates rechecked by me; validator 51/0 |
+| 23 | 2026-12-18 | "research about ux skill to finetune beatufy the ux ui .-you can take refe frm my dhamo ux qa skill" | done, PR #5 merged (560b2f4) | ui-visual-polish, ux-flow-review; WCAG 2.5.8 and CWV figures rechecked at w3.org and web.dev; TS scripts pass tsc --strict |
+| 24 | 2026-12-18 | "once done, pr pls" | done | PR #5 merged (560b2f4) |
+| 25 | 2026-12-18 | "yes, install ad merge" | done | PR #4 and #5 merged, PR #3 closed, sync ran: 51 skills linked at 560b2f4 |
+| 26 | 2026-12-18 | Bug: run 50187812765 was cancelled at the 30 min job limit; free models took 12+ min per request and the script had no time budget | fixed in branch fix/improve-skills-time-budget | 42 tests pass; live run 50194547885 finished in 33 min and opened PR #8 |

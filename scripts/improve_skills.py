@@ -133,7 +133,8 @@ def improve_skill(repo: Path, name: str, model) -> list:
         return notes + [f"skipped: {type(exc).__name__}: {exc}"[:300]]
 
 
-def openrouter_model(api_key: str, models: list, sleep=time.sleep, attempts: int = 4):
+def openrouter_model(api_key: str, models: list, sleep=time.sleep, attempts: int = 3,
+                     request_timeout: int = 180, clock=time.monotonic, stop_at=None):
     def request(order, messages):
         body = json.dumps({
             "models": order,
@@ -142,13 +143,15 @@ def openrouter_model(api_key: str, models: list, sleep=time.sleep, attempts: int
             "response_format": {"type": "json_object"},
         }).encode()
         for attempt in range(attempts):
+            if stop_at is not None and clock() >= stop_at:
+                raise TimeoutError("hard time limit reached")
             req = urllib.request.Request(API_URL, data=body, headers={
                 "Authorization": f"Bearer {api_key}",
                 "Content-Type": "application/json",
                 "X-Title": "test-specialist-skills",
             })
             try:
-                with urllib.request.urlopen(req, timeout=300) as resp:
+                with urllib.request.urlopen(req, timeout=request_timeout) as resp:
                     data = json.load(resp)
                 return data.get("model", "?"), data["choices"][0]["message"].get("content")
             except urllib.error.HTTPError as err:
@@ -168,6 +171,20 @@ def openrouter_model(api_key: str, models: list, sleep=time.sleep, attempts: int
     return call
 
 
+def run_skills(repo: Path, names: list, model, deadline_s: float, clock=time.monotonic, improve=None) -> list:
+    """Improve skills in order; start no new skill once deadline_s seconds have passed."""
+    improve = improve or improve_skill
+    start, out = clock(), []
+    for name in names:
+        out.append(f"**{name}**")
+        if clock() - start >= deadline_s:
+            out.append("- not started: time budget used up")
+        else:
+            out += [f"- {line}" for line in improve(repo, name, model)]
+        out.append("")
+    return out
+
+
 def model_list(value) -> list:
     """Models from a comma-separated value; empty or unset means the free defaults."""
     return [m.strip() for m in (value or DEFAULT_MODELS).split(",") if m.strip()] or DEFAULT_MODELS.split(",")
@@ -183,12 +200,13 @@ def main() -> int:
         print("OPENROUTER_API_KEY is not set", file=sys.stderr)
         return 2
     models = model_list(os.environ.get("OPENROUTER_MODELS"))
-    repo, model = Path(args.repo), openrouter_model(key, models)
+    budget_s = float(os.environ.get("IMPROVE_BUDGET_MIN") or 40) * 60
+    # Hard stop 10 minutes after the budget so the workflow still has time to open the PR.
+    repo = Path(args.repo)
+    model = openrouter_model(key, models, stop_at=time.monotonic() + budget_s + 600)
+    names = [s.strip() for s in args.skills.split(",") if s.strip()]
     out = [f"Models (first available wins): {', '.join(models)}", ""]
-    for name in [s.strip() for s in args.skills.split(",") if s.strip()]:
-        out.append(f"**{name}**")
-        out += [f"- {line}" for line in improve_skill(repo, name, model)]
-        out.append("")
+    out += run_skills(repo, names, model, budget_s)
     (repo / "improve-summary.md").write_text("\n".join(out), encoding="utf-8")
     print("\n".join(out))
     return 0
