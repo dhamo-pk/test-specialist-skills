@@ -1,11 +1,11 @@
 ---
 name: skill-evaluation
-description: Measure whether an Agent Skill helps, using trigger evals, task evals with scripted and judged assertions, with-versus-without baselines, repeated runs for variance, and before-after change verification with counted deltas. Use when shipping or changing a skill, when asked if a skill works, or when comparing two versions of a skill.
+description: Measure whether an Agent Skill helps, using trigger evals, task evals with scripted and judged assertions, with-versus-without baselines and repeated runs for variance, and check each before-after change with counted deltas. Use when shipping or changing a skill, when asked if a skill works, or when comparing two versions of a skill.
 ---
 
 # Skill Evaluation
 
-Turn "this skill seems better" into counts: how often it activates correctly, how often its output passes assertions, and what it costs versus no skill.
+Turn "this skill seems better" into counts: how often it activates when it should (and stays off when it should not), how often its output passes assertions, and what it costs versus no skill.
 
 ## When to use
 
@@ -78,7 +78,7 @@ ship / ship with fixes / hold, with the evidence line for each.
 - One run per case. Agents vary; a single pass proves nothing.
 - Only testing prompts that name the skill. Real users do not.
 - Judge and generator are the same model with no calibration. Calibrate per `llm-judge-design`.
-- Adding cases that the new version passes, after the fact, to make deltas look good.
+- Adding cases that the new version passes, after the fact, to inflate the deltas.
 
 ## References
 

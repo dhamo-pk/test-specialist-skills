@@ -9,7 +9,7 @@ Run four skills in order, pass a defined artifact between each, and finish with 
 
 ## When to use
 
-- A new story or epic needs complete test design, not just a few cases.
+- A new story or epic needs complete test design, not just the happy path.
 - An audit or reviewer needs requirement-to-case traceability.
 - You want a repeatable path from text to cases.
 

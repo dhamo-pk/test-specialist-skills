@@ -9,7 +9,7 @@ Prove that provider, spec and consumers stay compatible, and block breaking chan
 
 ## When to use
 
-- A spec exists or is being written, several consumers depend on the API, or a change touches request or response shapes.
+- A spec exists or is being written, two or more consumers depend on the API, or a change touches request or response shapes.
 - Not for: behaviour of individual endpoints (use `api-testing`); authorization rules (use `auth-testing`).
 
 ## Inputs to gather

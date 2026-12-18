@@ -11,7 +11,7 @@ Build a grader whose verdicts you can defend with a measured agreement rate agai
 
 - Free-text outputs (summaries, answers, tone) where exact checks cannot decide.
 - A judge score is used to gate a release or pick a model.
-- Judge results look too good, or flip between runs.
+- Judge results look implausibly high (every case passes), or flip between runs.
 
 Not for: choosing the overall eval strategy and datasets (`llm-evaluation-design`), checking structure or groundedness with code (`llm-output-testing`), scoring retrieval (`rag-evaluation`).
 

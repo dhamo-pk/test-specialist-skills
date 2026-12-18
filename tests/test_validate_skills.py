@@ -83,6 +83,18 @@ class ValidateSkillTests(unittest.TestCase):
         errs = self.errors(make_skill(self.root, desc="Use when short."))
         self.assertTrue(any("description length" in e for e in errs))
 
+    def test_unquoted_colon_space_in_description_rejected(self):
+        errs = self.errors(make_skill(self.root, desc="Test APIs: status codes. " + GOOD_DESC))
+        self.assertTrue(any("not valid YAML" in e for e in errs))
+
+    def test_double_quoted_description_with_colon_passes(self):
+        desc = '"Test APIs: status codes. ' + GOOD_DESC + '"'
+        self.assertEqual(self.errors(make_skill(self.root, desc=desc)), [])
+
+    def test_quoted_description_is_unquoted_before_checks(self):
+        fm, _ = v.parse_frontmatter('---\nname: a\ndescription: "say \\"hi\\": Use when x"\n---\n')
+        self.assertEqual(fm["description"], 'say "hi": Use when x')
+
     def test_cjk_rejected(self):
         errs = self.errors(make_skill(self.root, body=GOOD_BODY + "\n\u6d4b\u8bd5\n"))
         self.assertTrue(any("non-English" in e for e in errs))

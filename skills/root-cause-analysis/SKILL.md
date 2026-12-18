@@ -1,6 +1,6 @@
 ---
 name: root-cause-analysis
-description: Investigate a defect or production incident by building a timeline, collecting evidence, testing hypotheses and separating trigger, root cause and contributing factors, then write a blameless report with fix, detection and prevention actions. Use when a bug escaped to production, an incident needs a post-mortem, or a failure keeps recurring.
+description: Investigate a defect or production incident by building a timeline, collecting evidence, testing hypotheses and separating trigger, root cause and contributing factors, and write a blameless report with fix, detection and prevention actions. Use when a bug escaped to production, an incident needs a post-mortem, or a failure keeps recurring.
 ---
 
 # Root Cause Analysis
@@ -17,17 +17,17 @@ Not for: writing the defect ticket (`bug-reporting`), explaining a flaky test (`
 
 ## Inputs to gather
 
-- Start and end of customer impact, with timezone; who and how many were affected.
+- Start and end of customer impact, with timezone; who was affected and the count of users or requests.
 - Logs, traces, metrics, alerts, deploy history, config and feature flag changes for the window plus 24 hours before.
-- Last known good version and first known bad version.
+- Last known working version and first known broken version.
 - Anything missing: write `Assumption:` or `Unknown` and list it as an evidence gap. Never fill a gap with a plausible story.
 
 ## Workflow
 
 1. Write the timeline first, in UTC, one row per event, before any theory. Include deploys, config changes, traffic shifts, alerts, human actions, and the moment of first user impact.
-2. Find the boundary: the change or event closest before the first impact. Use `git log --since` between the good and bad versions, deploy records and flag audit logs.
+2. Find the boundary: the change or event closest before the first impact. Use `git log --since` between the working and broken versions, deploy records and flag audit logs.
 3. List 2 to 4 hypotheses. For each, name what evidence would confirm and what would refute it. Test the cheapest refutation first.
-4. Reproduce or replay: run the failing input against the bad version and the good version. A cause is confirmed only when toggling it (revert, flag, config) removes the symptom, or a test fails before the fix and passes after.
+4. Reproduce or replay: run the failing input against the broken version and the working version. A cause is confirmed only when toggling it (revert, flag, config) removes the symptom, or a test fails before the fix and passes after.
 5. Classify with these definitions:
    - Trigger: the event that made it visible (traffic spike, deploy, date change).
    - Root cause: the defect or missing control that, if absent, prevents recurrence of this class of failure.

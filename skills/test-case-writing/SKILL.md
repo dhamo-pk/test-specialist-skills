@@ -66,7 +66,7 @@ Rules for Gherkin: one When per scenario, Given sets state not actions, no UI se
 - [ ] Every case has ID, title, preconditions, steps, expected, priority and trace.
 - [ ] No case has more than one behavior or more than 10 steps.
 - [ ] Every expected result is observable and contains a value, message or state.
-- [ ] No step says "verify it works", "as expected" or "correctly".
+- [ ] No step says "verify it works" or "as expected": every step names its exact expected result.
 - [ ] No two cases share the same precondition state, input class and expected result.
 - [ ] Cases can run in any order; none depends on another case's side effects.
 

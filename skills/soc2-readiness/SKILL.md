@@ -1,6 +1,6 @@
 ---
 name: soc2-readiness
-description: Prepare for a SOC 2 examination: scope the system, choose Trust Services Criteria and Type I or Type II, build a control matrix, plan evidence and sampling, and run a readiness assessment against common exceptions. Use when a customer asks for a SOC 2 report or before engaging an auditor.
+description: "Prepare for a SOC 2 examination: scope the system, choose Trust Services Criteria and Type 1 or Type 2, build a control matrix, plan evidence and sampling, and run a readiness assessment against common exceptions. Use when a customer asks for a SOC 2 report or before engaging an auditor."
 ---
 
 # SOC 2 readiness

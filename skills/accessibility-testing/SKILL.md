@@ -1,6 +1,6 @@
 ---
 name: accessibility-testing
-description: Test web accessibility against WCAG 2.2 AA with automated scans (axe-core, Lighthouse) plus manual keyboard, focus, screen reader and contrast passes, and report with criterion numbers. Use when auditing a page or component, adding axe to Playwright, or reviewing a UI change for accessibility.
+description: Test web accessibility against WCAG 2.2 AA with automated scans (axe-core, Lighthouse) plus manual keyboard, focus, screen reader and contrast passes, and write a report with criterion numbers. Use when auditing a page or component, adding axe to Playwright, or reviewing a UI change for accessibility.
 ---
 
 # Accessibility testing

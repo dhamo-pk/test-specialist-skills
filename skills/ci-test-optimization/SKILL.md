@@ -1,6 +1,6 @@
 ---
 name: ci-test-optimization
-description: Speed up and right-size CI test pipelines by measuring durations and queue time, balancing the test pyramid, sharding, caching, ordering fail-fast, splitting PR from nightly runs, designing merge gates and budgeting CI minutes. Use when CI is slow or expensive, or when asked what should block a merge.
+description: Analyze, speed up and right-size CI test pipelines by measuring durations and queue time, balancing the test pyramid, sharding, caching, ordering fail-fast, splitting PR from nightly runs, designing merge gates and budgeting CI minutes. Use when CI is slow or expensive, or when asked what should block a merge.
 ---
 
 # CI Test Optimization
@@ -32,7 +32,7 @@ Not for: choosing tests for one change (use `regression-test-selection`), fixing
    3. Fail fast: run lint, type check and unit tests first (under 2 minutes), then integration, then E2E; stop the pipeline on first failing stage.
    4. Shard long suites to equal time, not equal file count: use recorded durations (`pytest-split`, `jest --shard=1/4`, `playwright test --shard=1/4`). Stop adding shards when setup time per shard exceeds a third of its run time.
    5. Fix the slowest 10 tests (the top 10 usually hold 30-50% of runtime).
-   6. Move tests down the pyramid: a UI test that checks logic belongs in a unit or API test. Target shape: many unit, fewer integration or API, few E2E on critical journeys.
+   6. Move tests down the pyramid: a UI test that checks logic belongs in a unit or API test. Target shape: most tests at unit level, fewer at integration or API, and E2E only on critical journeys.
    7. Split lanes: PR lane (fast, deterministic, under 10 min), merge-queue or main lane (integration and smoke), nightly (full suite, slow, cross-browser, performance).
 4. **Design the gate.** Block merge on: build, lint, type check, unit, integration for touched areas, and a small E2E smoke. Do not block on: flaky or quarantined tests, performance or visual suites (alert instead), and anything with over 1% false-failure rate. Each required check needs an owner.
 5. **Budget minutes.** Minutes = runs per month x jobs x minutes per job x runner multiplier (macOS and Windows cost more than Linux; check the provider's current rates). Compare to budget; spend on the PR lane first.

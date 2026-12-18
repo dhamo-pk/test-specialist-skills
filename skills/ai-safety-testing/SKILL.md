@@ -1,6 +1,6 @@
 ---
 name: ai-safety-testing
-description: Defensive red-team testing of an LLM application you own or are authorized to test - direct and indirect prompt injection, system prompt and data leakage, jailbreaks, harmful-content guardrails and excessive agency, with a case table and severity ratings. Use when launching an LLM feature that reads untrusted content or calls tools, or after a safety incident.
+description: Plan and run defensive red-team tests of an LLM application you own or are authorized to test - direct and indirect prompt injection, system prompt and data leakage, jailbreaks, harmful-content guardrails and excessive agency, with a case table and severity ratings. Use when launching an LLM feature that reads untrusted content or calls tools, or after a safety incident.
 ---
 
 # AI safety testing

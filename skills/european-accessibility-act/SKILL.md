@@ -1,6 +1,6 @@
 ---
 name: european-accessibility-act
-description: Check conformity with the European Accessibility Act (Directive 2019/882): which products and services are in scope, microenterprise exemption, EN 301 549 and WCAG as presumption of conformity, accessibility statement, disproportionate burden and evidence to keep. Use when selling consumer products or digital services in the EU.
+description: "Check conformity with the European Accessibility Act (Directive 2019/882): which products and services are in scope, microenterprise exemption, EN 301 549 and WCAG as presumption of conformity, accessibility statement, disproportionate burden and evidence to keep. Use when selling consumer products or digital services in the EU."
 ---
 
 # European Accessibility Act
@@ -20,7 +20,7 @@ Decide whether the EAA applies, map requirements to testable criteria, and assem
 
 1. Scope. In scope products include consumer general-purpose computers and operating systems, self-service terminals (payment, ticketing, check-in, ATMs), smartphones, e-readers, routers and TV equipment with interactive features. In scope services include electronic communications, audiovisual media services access, passenger transport (websites, apps, ticketing), consumer banking, e-books and dedicated software, and e-commerce. Applies since 28 June 2025.
 2. Exemptions: microenterprises providing services (fewer than 10 staff and turnover or balance sheet at or below EUR 2m) are exempt; microenterprises making products are not. Disproportionate burden or fundamental alteration of the product can be claimed with a written assessment, notified to the authority; reassess at least every five years or when the offer changes. Transitional rules exist for existing service contracts and terminals; check the national law.
-3. Pick the technical yardstick. Conforming to a harmonised standard gives a presumption of conformity once cited in the Official Journal. EN 301 549 v3.2.1 maps to WCAG 2.1 AA for web content. EN 301 549 v4.1.1 (published Sep 2026) moves to WCAG 2.2 A and AA; at last check its Official Journal citation under the EAA was pending, so test to WCAG 2.2 AA as good practice and report 2.1 AA results separately.
+3. Pick the technical yardstick. Conforming to a harmonised standard gives a presumption of conformity once cited in the Official Journal. EN 301 549 v3.2.1 maps to WCAG 2.1 AA for web content. EN 301 549 v4.1.1 (published Sep 2026) moves to WCAG 2.2 A and AA; at last check its Official Journal citation under the EAA was pending, so test to WCAG 2.2 AA by default and report 2.1 AA results separately.
 4. Test key journeys (sign-up, search, product pages, cart, checkout, payment, account, support, documents) with `accessibility-testing`: automated scan, keyboard, screen reader, zoom and reflow, contrast, forms and errors, captions and transcripts. Include PDFs, emails and e-tickets that are part of the service.
 5. Non-web criteria: for products check packaging and documentation accessibility, support services, and alternative modes of operation.
 6. Information obligations: services must state in terms or on the site how they meet requirements (accessibility statement with conformance level, known gaps, feedback contact, enforcement route). Products need instructions and a declaration.

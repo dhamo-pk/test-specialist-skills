@@ -1,6 +1,6 @@
 ---
 name: risk-based-testing
-description: Prioritise testing by likelihood and impact of failure, producing a scored risk register and a mapping from risk level to test depth. Use when scope exceeds the time available, when planning a release, or when asked what to test first.
+description: Prioritise testing by likelihood and impact of failure and create a scored risk register with a mapping from risk level to test depth. Use when scope exceeds the time available, when planning a release, or when asked what to test first.
 ---
 
 # Risk-Based Testing
@@ -11,7 +11,7 @@ Score product risks, map each score to a test depth, and state the residual risk
 
 - More to test than time allows and someone must choose.
 - Release planning or a go/no-go needs a defensible test focus.
-- A change touches many areas and regression scope is unclear.
+- A change touches more than one area and regression scope is unclear.
 
 Not for: the overall plan document (`test-strategy`), choosing techniques for one feature (`test-design-techniques`), or selecting regression tests from a diff (`regression-test-selection`).
 

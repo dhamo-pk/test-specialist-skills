@@ -1,6 +1,6 @@
 ---
 name: visual-regression-testing
-description: Add and maintain screenshot comparison tests with Playwright toHaveScreenshot: decide when it pays off, manage baselines, mask dynamic regions, set thresholds, stabilise fonts and animations, and review diffs. Use when UI appearance must not change unintentionally, or when screenshot tests are noisy or ignored.
+description: "Add and maintain screenshot comparison tests with Playwright toHaveScreenshot: decide when it pays off, manage baselines, mask dynamic regions, set thresholds, stabilise fonts and animations, and review diffs. Use when UI appearance must not change unintentionally, or when screenshot tests are noisy or ignored."
 ---
 
 # Visual regression testing

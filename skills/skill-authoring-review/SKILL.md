@@ -67,7 +67,7 @@ Size: <before> words -> <after> words. Trigger test: <n>/3 fire, <n>/3 near-miss
 
 - Rewriting style while leaving a broken trigger. Fix the description first.
 - Trimming a rule because it looks obvious. If removing it would let the agent do the wrong thing, keep it.
-- Declaring a description good without testing near-miss prompts.
+- Approving a description without testing near-miss prompts.
 
 ## References
 

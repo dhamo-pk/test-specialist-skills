@@ -13,7 +13,7 @@ Produce a report that a developer who has never seen the problem can reproduce i
 - An existing ticket says "doesn't work" and must be rewritten.
 - Triage needs consistent severity and priority.
 
-Not for: finding the underlying cause of a production incident (`root-cause-analysis`), structuring a test session (`exploratory-testing`), or summarising many defects for a release (`test-reporting`).
+Not for: finding the underlying cause of a production incident (`root-cause-analysis`), structuring a test session (`exploratory-testing`), or summarising all defects for a release (`test-reporting`).
 
 ## Inputs to gather
 

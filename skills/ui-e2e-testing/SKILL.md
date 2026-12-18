@@ -1,6 +1,6 @@
 ---
 name: ui-e2e-testing
-description: Design and write reliable browser end-to-end tests with Playwright: what belongs in E2E, role-based locators, web-first assertions, isolation, storageState login, API data setup, traces and parallelism. Use when writing or reviewing UI tests, deciding what to automate at E2E level, or fixing slow or fragile browser tests.
+description: "Design and write reliable browser end-to-end tests with Playwright: what belongs in E2E, role-based locators, web-first assertions, isolation, storageState login, API data setup, traces and parallelism. Use when writing or reviewing UI tests, deciding what to automate at E2E level, or fixing slow or fragile browser tests."
 ---
 
 # UI end-to-end testing

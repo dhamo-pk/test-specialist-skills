@@ -1,6 +1,6 @@
 ---
 name: mcp-server-testing
-description: Test a Model Context Protocol server: tool list and JSON schemas, argument validation, tool errors versus protocol errors, auth, timeouts, large outputs, idempotency of side-effecting tools and prompt injection through tool output. Use when building, reviewing or debugging an MCP server, or adding a scripted client test.
+description: "Validate a Model Context Protocol server: tool list and JSON schemas, argument validation, tool errors versus protocol errors, auth, timeouts, large outputs, idempotency of side-effecting tools and prompt injection through tool output. Use when building, reviewing or debugging an MCP server, or adding a scripted client test."
 ---
 
 # MCP server testing
@@ -56,7 +56,7 @@ Verify that an MCP server exposes accurate tools, rejects bad input safely, fail
 
 - Testing only through a model: failures are then hard to reproduce. Test with a plain client first.
 - Returning raw upstream error text: it can leak internals or carry injected instructions. Wrap and trim it.
-- Too many overlapping tools: the model picks wrongly. Merge or rename tools whose descriptions overlap.
+- Overlapping tools: the model picks wrongly. Merge or rename tools whose descriptions overlap.
 
 ## References
 

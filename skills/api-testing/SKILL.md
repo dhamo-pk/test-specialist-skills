@@ -1,6 +1,6 @@
 ---
 name: api-testing
-description: Design and write functional, negative and edge-case tests for HTTP APIs: status codes, validation, error shape, pagination, idempotency, concurrency and rate limits. Use when testing a REST or JSON endpoint, reviewing API test coverage, or writing pytest/httpx or Playwright API tests.
+description: "Design and write functional, negative and edge-case tests for HTTP APIs: status codes, validation, error shape, pagination, idempotency, concurrency and rate limits. Use when testing a REST or JSON endpoint, reviewing API test coverage, or writing pytest/httpx or Playwright API tests."
 ---
 
 # API testing

@@ -1,6 +1,6 @@
 ---
 name: iso27001-readiness
-description: Prepare an organisation for ISO/IEC 27001:2022 certification: clauses 4-10, the 93 Annex A controls, risk assessment and treatment, Statement of Applicability, internal audit, management review, corrective action and Stage 1 and Stage 2 audits. Use when starting an ISMS, running a gap analysis, or mapping ISO 27001 to SOC 2.
+description: "Prepare an organisation for ISO/IEC 27001:2022 certification: clauses 4-10, the 93 Annex A controls, risk assessment and treatment, Statement of Applicability, internal audit, management review, corrective action and Stage 1 and Stage 2 audits. Use when starting an ISMS, running a gap analysis, or mapping ISO 27001 to SOC 2."
 ---
 
 # ISO 27001 readiness

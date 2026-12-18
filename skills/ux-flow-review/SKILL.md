@@ -1,6 +1,6 @@
 ---
 name: ux-flow-review
-description: Review user flows and interaction behavior in a real browser: prefilled known data, loading and busy states, one error pattern, popup stacking, confirmations, plurals, dates, layout shift and responsiveness, with a Nielsen heuristic pass and per-journey pass/fail. Use when reviewing a feature end to end, before release sign-off, or when an app feels clumsy or fails silently.
+description: "Review user flows and interaction behavior in a real browser: prefilled known data, loading and busy states, one error pattern, popup stacking, confirmations, plurals, dates, layout shift and responsiveness, with a Nielsen heuristic pass and per-journey pass/fail. Use when reviewing a feature end to end, before release sign-off, or when an app feels clumsy or fails silently."
 ---
 
 # UX flow review
@@ -16,7 +16,7 @@ Judge how the product behaves, not how it looks: walk every journey per role on 
 ## Inputs to gather
 
 - Roles and their journeys, the deployed non-prod URL, accounts per role, and the list of changed states.
-- Seed data per case (see `test-data-design`): empty, one item, many, long text, error-producing input.
+- Seed data per case (see `test-data-design`): empty, one item, 100+ items, long text, error-producing input.
 - If a role or environment is missing: `Assumption:` name it, mark dependent cases blocked, never count them as passes.
 
 ## Workflow

@@ -1,6 +1,6 @@
 ---
 name: pr-quality-review
-description: Review a pull request from a quality angle by mapping changed behavior to tests, finding missing negative and edge cases, judging test quality, flagging risky areas and selecting regression, then giving a verdict with blocking and non-blocking findings. Use when asked to review a PR for testability, test coverage or release risk.
+description: Review a pull request from a quality angle by mapping changed behavior to tests, finding missing negative and edge cases, judging test quality, flagging risky areas and selecting regression, and giving a verdict with blocking and non-blocking findings. Use when asked to review a PR for testability, test coverage or release risk.
 ---
 
 # PR Quality Review

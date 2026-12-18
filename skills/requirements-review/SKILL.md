@@ -25,7 +25,7 @@ Not for: choosing test techniques (`test-design-techniques`), scoring risk (`ris
 
 1. Split the text into atomic statements. One statement = one verifiable claim. Number them `R1, R2, ...`.
 2. Scan each statement against the defect classes in [defect-checklist](references/defect-checklist.md). Tag every finding with a class code (AMB, GAP, CON, UNT, IMP, DEP).
-3. Flag weasel words: "fast", "user-friendly", "appropriate", "etc.", "as needed", "should", "supports", "quickly", "large". Each needs a number, a list or a reference.
+3. Flag weasel words: "fast", "user-friendly", "adequate", "etc.", "as needed", "should", "supports", "quickly", "large". Each needs a number, a list or a reference.
 4. Check the four mandatory gaps for every behavior: invalid input, empty/zero state, permission denied, failure of a dependency. Missing = GAP finding.
 5. Cross-check statements against each other and against linked docs for conflicts (two different limits, two different owners of a rule).
 6. Give each acceptance criterion a verdict:
